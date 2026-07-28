@@ -22,7 +22,9 @@ interface Gen {
   crit: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
   dept: string;
   locs: string[]; // candidate location names; "ANY_BUILDING" special
-  naming: "unit" | "yard" | "brand" | "plain";
+  // "loc" ties the asset name to its yard location ("Platform Weighing Scale —
+  // Onion & Potato Shed"); "locBrand" appends the make as well.
+  naming: "unit" | "yard" | "brand" | "plain" | "loc" | "locBrand";
   geo?: boolean;
 }
 
@@ -30,9 +32,10 @@ const SPEC: Record<string, Gen> = {
   // Weighing & Measurement
   WBR60: { cat: "WBR60", cost: [2200000, 2200000], years: [2013, 2022], makes: [["Avery India", "L225 60T"], ["Essae Digitronics", "DS-60T"], ["Leotronic Scales", "LEO-60"]], ser: "WB", crit: "CRITICAL", dept: "WBR", locs: ["Weighbridge 2"], naming: "yard", geo: true },
   WBR100: { cat: "WBR100", cost: [2800000, 2800000], years: [2013, 2022], makes: [["Avery India", "L225 100T"], ["Essae Digitronics", "DS-100T"], ["Leotronic Scales", "LEO-100"]], ser: "WB", crit: "CRITICAL", dept: "WBR", locs: ["Weighbridge 1"], naming: "yard", geo: true },
-  PWS: { cat: "PWS", cost: [35000, 60000], years: [2015, 2025], makes: [["Essae Digitronics", "DS-215N"], ["Aczet", "CTG 300"], ["Avery India", "3205 ABCP"]], ser: "PS", crit: "MEDIUM", dept: "WBR", locs: ["Main Auction Hall", "Grain Godown 1", "Grain Godown 2", "Grain Godown 3", "Onion & Potato Shed"], naming: "unit" },
-  MMT: { cat: "MMT", cost: [55000, 55000], years: [2016, 2025], makes: [["Kett", "PM-450"], ["Osaw Agro", "Digital DMA"], ["Aczet", "MC-101"]], ser: "MM", crit: "MEDIUM", dept: "WBR", locs: ["Main Auction Hall", "Grain Godown 1", "Grain Godown 2"], naming: "unit" },
-  GAN: { cat: "GAN", cost: [250000, 250000], years: [2017, 2024], makes: [["Perten", "IM 9500"], ["Infracont", "GrainSense X"]], ser: "GA", crit: "HIGH", dept: "WBR", locs: ["Main Auction Hall"], naming: "unit" },
+  PWS: { cat: "PWS", cost: [35000, 60000], years: [2015, 2025], makes: [["Essae Digitronics", "DS-215N"], ["Aczet", "CTG 300"], ["Avery India", "3205 ABCP"]], ser: "PS", crit: "MEDIUM", dept: "WBR", locs: ["Main Auction Hall", "Grain Godown 1", "Grain Godown 2", "Grain Godown 3", "Onion & Potato Shed", "Fruit Market Block A", "Fruit Market Block B"], naming: "locBrand" },
+  MMT: { cat: "MMT", cost: [55000, 55000], years: [2016, 2025], makes: [["Kett", "PM-450"], ["Osaw Agro", "Digital DMA"], ["Aczet", "MC-101"]], ser: "MM", crit: "MEDIUM", dept: "WBR", locs: ["Main Auction Hall", "Grain Godown 1", "Grain Godown 2"], naming: "locBrand" },
+  GAN: { cat: "GAN", cost: [250000, 250000], years: [2017, 2024], makes: [["Perten", "IM 9500"], ["Infracont", "GrainSense X"]], ser: "GA", crit: "HIGH", dept: "WBR", locs: ["Main Auction Hall"], naming: "loc" },
+  GRD: { cat: "GRD", cost: [450000, 800000], years: [2016, 2025], makes: [["Osaw Agro", "OSG-5 Grader"], ["Jagdish Industries", "JG-3 Onion Grader"], ["Goldin India", "GI-Fruit 4L"]], ser: "GR", crit: "HIGH", dept: "AUC", locs: ["Onion & Potato Shed", "Fruit Market Block A", "Fruit Market Block B"], naming: "loc" },
   // Civil Infrastructure
   ASH: { cat: "ASH", cost: [4500000, 4500000], years: [2012, 2018], crit: "MEDIUM", dept: "ENG", locs: ["Main Auction Hall", "Onion & Potato Shed"], naming: "unit", geo: true },
   GDW: { cat: "GDW", cost: [6500000, 6500000], years: [2012, 2019], crit: "MEDIUM", dept: "ENG", locs: ["Grain Godown 1", "Grain Godown 2", "Grain Godown 3"], naming: "unit", geo: true },
@@ -64,31 +67,34 @@ const SPEC: Record<string, Gen> = {
   UPS: { cat: "UPS", cost: [8000, 250000], years: [2018, 2026], newer: true, makes: [["APC", "BR1000G-IN"], ["Luminous", "LB1160"], ["Microtek", "Legend 1000"]], ser: "UP", crit: "MEDIUM", dept: "IT", locs: ["Ground Floor", "First Floor"], naming: "brand" },
   PRN: { cat: "PRN", cost: [18000, 18000], years: [2018, 2026], newer: true, makes: [["HP", "LaserJet M1136"], ["Canon", "LBP2900B"], ["Epson", "EcoTank L3250"]], ser: "PR", crit: "LOW", dept: "IT", locs: ["Ground Floor", "First Floor"], naming: "brand" },
   SCN: { cat: "SCN", cost: [15000, 15000], years: [2018, 2026], newer: true, makes: [["Canon", "DR-C225"], ["Epson", "Perfection V39"]], ser: "SC", crit: "LOW", dept: "IT", locs: ["Ground Floor"], naming: "brand" },
-  ENK: { cat: "ENK", cost: [120000, 120000], years: [2019, 2025], makes: [["CMS Computers", "e-NAM Kiosk v2"], ["NICSI", "eNAM Terminal"]], ser: "EK", crit: "HIGH", dept: "IT", locs: ["Main Auction Hall"], naming: "unit" },
-  LED: { cat: "LED", display: "LED Display Board", displayMr: "एलईडी फलक", cost: [150000, 150000], years: [2019, 2025], makes: [["Xtreme Media", "P6 Outdoor"], ["Delta", "DVW-P8"]], ser: "LD", crit: "MEDIUM", dept: "IT", locs: ["Main Auction Hall", "Main Gate"], naming: "unit" },
-  PAS: { cat: "PAS", cost: [60000, 60000], years: [2017, 2024], makes: [["Ahuja", "SSA-5000DP"]], ser: "PA", crit: "MEDIUM", dept: "IT", locs: ["Main Auction Hall"], naming: "unit" },
+  ENK: { cat: "ENK", cost: [120000, 120000], years: [2019, 2025], makes: [["CMS Computers", "e-NAM Kiosk v2"], ["NICSI", "eNAM Terminal"]], ser: "EK", crit: "HIGH", dept: "IT", locs: ["Main Auction Hall"], naming: "loc" },
+  LED: { cat: "LED", display: "LED Auction Rate Board", displayMr: "एलईडी दर फलक", cost: [150000, 150000], years: [2019, 2025], makes: [["Xtreme Media", "P6 Outdoor"], ["Delta", "DVW-P8"]], ser: "LD", crit: "MEDIUM", dept: "IT", locs: ["Main Auction Hall", "Main Gate"], naming: "loc" },
+  PAS: { cat: "PAS", cost: [60000, 60000], years: [2017, 2024], makes: [["Ahuja", "SSA-5000DP"]], ser: "PA", crit: "MEDIUM", dept: "IT", locs: ["Main Auction Hall"], naming: "loc" },
   // Security
-  CCT: { cat: "CCT", cost: [8000, 15000], years: [2019, 2026], newer: true, makes: [["Hikvision", "DS-2CE5AD0T"], ["CP Plus", "CP-UNC-TA21L3"]], ser: "CAM", crit: "HIGH", dept: "SEC", locs: ["ANY_BUILDING", "Main Gate", "Rear Gate", "Parking Yard"], naming: "brand" },
+  CCT: { cat: "CCT", cost: [8000, 15000], years: [2019, 2026], newer: true, makes: [["Hikvision", "DS-2CE5AD0T"], ["CP Plus", "CP-UNC-TA21L3"]], ser: "CAM", crit: "HIGH", dept: "SEC", locs: ["ANY_BUILDING", "Main Gate", "Rear Gate", "Parking Yard"], naming: "locBrand" },
   NVR: { cat: "NVR", cost: [45000, 45000], years: [2019, 2026], makes: [["Hikvision", "DS-7616NI"], ["CP Plus", "CP-UNR-4K2162"]], ser: "NV", crit: "HIGH", dept: "SEC", locs: ["Ground Floor"], naming: "unit" },
   BMB: { cat: "BMB", cost: [120000, 120000], years: [2018, 2024], makes: [["BFT", "Moovi 30"], ["Godrej Security", "BR-40"]], ser: "BB", crit: "MEDIUM", dept: "SEC", locs: ["Main Gate", "Rear Gate"], naming: "unit" },
-  FEX: { cat: "FEX", cost: [4500, 4500], years: [2017, 2026], makes: [["Ceasefire", "ABC 6kg"], ["Safex", "ABC 6kg MAP90"]], ser: "FE", crit: "MEDIUM", dept: "SEC", locs: ["ANY_BUILDING"], naming: "brand" },
-  FHY: { cat: "FHY", cost: [25000, 25000], years: [2016, 2023], makes: [["Newage", "Hydrant Valve 63mm"]], ser: "FH", crit: "MEDIUM", dept: "SEC", locs: ["Grain Godown 1", "Grain Godown 2", "Main Auction Hall"], naming: "unit" },
+  FEX: { cat: "FEX", cost: [4500, 4500], years: [2017, 2026], makes: [["Ceasefire", "ABC 6kg"], ["Safex", "ABC 6kg MAP90"]], ser: "FE", crit: "MEDIUM", dept: "SEC", locs: ["ANY_BUILDING"], naming: "locBrand" },
+  FHY: { cat: "FHY", cost: [25000, 25000], years: [2016, 2023], makes: [["Newage", "Hydrant Valve 63mm"]], ser: "FH", crit: "MEDIUM", dept: "SEC", locs: ["Grain Godown 1", "Grain Godown 2", "Main Auction Hall"], naming: "loc" },
   MDT: { cat: "MDT", cost: [35000, 35000], years: [2018, 2024], makes: [["D-Tect", "DFMD-18Z"], ["Metrix", "HHMD-9"]], ser: "MD", crit: "MEDIUM", dept: "SEC", locs: ["Main Gate"], naming: "unit" },
   // Vehicles & Handling
   TRC: { cat: "TRC", cost: [750000, 750000], years: [2014, 2022], makes: [["Mahindra", "575 DI"], ["John Deere", "5105"]], ser: "VH", crit: "MEDIUM", dept: "ENG", locs: ["Parking Yard"], naming: "brand" },
   TRL: { cat: "TRL", cost: [150000, 150000], years: [2014, 2023], makes: [["Shivshakti Engineering", "Tipping 5T"]], ser: "VH", crit: "LOW", dept: "ENG", locs: ["Parking Yard"], naming: "unit" },
   FRK: { cat: "FRK", cost: [1200000, 1200000], years: [2016, 2023], makes: [["Godrej", "GX 300"], ["Toyota", "8FD25"]], ser: "VH", crit: "MEDIUM", dept: "ENG", locs: ["Parking Yard"], naming: "brand" },
-  HPT: { cat: "HPT", cost: [35000, 35000], years: [2017, 2025], makes: [["Godrej", "GPT 2500"]], ser: "VH", crit: "LOW", dept: "ENG", locs: ["Grain Godown 1", "Grain Godown 2", "Grain Godown 3"], naming: "brand" },
+  HPT: { cat: "HPT", cost: [35000, 35000], years: [2017, 2025], makes: [["Godrej", "GPT 2500"]], ser: "VH", crit: "LOW", dept: "ENG", locs: ["Grain Godown 1", "Grain Godown 2", "Grain Godown 3"], naming: "locBrand" },
   LDR: { cat: "LDR", cost: [1500000, 1500000], years: [2015, 2022], makes: [["JCB", "3DX"]], ser: "VH", crit: "MEDIUM", dept: "ENG", locs: ["Parking Yard"], naming: "brand" },
   WTK: { cat: "WTK", cost: [900000, 900000], years: [2014, 2021], makes: [["Tata", "LPT 1613"]], ser: "VH", crit: "MEDIUM", dept: "SAN", locs: ["Parking Yard"], naming: "unit" },
   GBV: { cat: "GBV", cost: [1100000, 1100000], years: [2016, 2023], makes: [["Tata", "Ace Garbage Tipper"], ["Eicher", "Skyline GC"]], ser: "VH", crit: "MEDIUM", dept: "SAN", locs: ["Parking Yard"], naming: "unit" },
+  BSM: { cat: "BSM", cost: [18000, 35000], years: [2016, 2026], newer: true, makes: [["Revo", "GK9-2"], ["Newlong", "NP-7A"]], ser: "BS", crit: "LOW", dept: "AUC", locs: ["Grain Godown 1", "Grain Godown 2", "Grain Godown 3"], naming: "locBrand" },
+  CRT: { cat: "CRT", display: "Plastic Crates Set (100 nos)", displayMr: "प्लास्टिक क्रेट संच (१०० नग)", cost: [40000, 50000], years: [2018, 2026], newer: true, makes: [["Nilkamal", "Crate 64150"], ["Supreme", "SCH-6425"]], crit: "LOW", dept: "AUC", locs: ["Onion & Potato Shed", "Fruit Market Block A", "Fruit Market Block B", "Main Auction Hall"], naming: "loc" },
+  TRP: { cat: "TRP", display: "Tarpaulin Set (20 nos)", displayMr: "ताडपत्री संच (२० नग)", cost: [25000, 35000], years: [2019, 2026], newer: true, makes: [["Silpaulin", "SP-250"], ["Tata Tarpaulin", "TT-200"]], crit: "LOW", dept: "AUC", locs: ["Main Auction Hall", "Onion & Potato Shed", "Grain Godown 1"], naming: "loc" },
   // Furniture & Fixtures
   OTB: { cat: "OTB", cost: [8000, 15000], years: [2015, 2026], newer: true, makes: [["Godrej Interio", "Slimline"], ["Nilkamal", "Regal WD"], ["Wipro Furniture", "Vertex"]], crit: "LOW", dept: "ADM", locs: ["Ground Floor", "First Floor", "Main Auction Hall"], naming: "brand" },
   CHR: { cat: "CHR", display: "Office Chair", displayMr: "कार्यालयीन खुर्ची", cost: [3500, 6000], years: [2015, 2026], newer: true, makes: [["Godrej Interio", "Motion MB"], ["Nilkamal", "Elegant"], ["Featherlite", "Optima"]], crit: "LOW", dept: "ADM", locs: ["Ground Floor", "First Floor", "Main Auction Hall", "Farmer Rest House"], naming: "brand" },
   ALM: { cat: "ALM", cost: [12000, 12000], years: [2015, 2026], newer: true, makes: [["Godrej Interio", "Storwel M2"], ["Nilkamal", "Freedom FMDR"]], crit: "LOW", dept: "ADM", locs: ["Ground Floor", "First Floor"], naming: "brand" },
   FCB: { cat: "FCB", cost: [9000, 9000], years: [2015, 2026], newer: true, makes: [["Godrej Interio", "FC 4D"], ["Wipro Furniture", "File-Mate"]], crit: "LOW", dept: "ADM", locs: ["Ground Floor", "First Floor"], naming: "brand" },
   CNF: { cat: "CNF", cost: [35000, 35000], years: [2016, 2025], makes: [["Godrej Interio", "Conclave 10S"]], crit: "LOW", dept: "ADM", locs: ["First Floor"], naming: "brand" },
-  APB: { cat: "APB", cost: [15000, 15000], years: [2015, 2025], makes: [["Shivshakti Engineering", "SS Bench 8ft"]], crit: "LOW", dept: "AUC", locs: ["Main Auction Hall"], naming: "unit" },
+  APB: { cat: "APB", cost: [15000, 15000], years: [2015, 2025], makes: [["Shivshakti Engineering", "SS Bench 8ft"]], crit: "LOW", dept: "AUC", locs: ["Main Auction Hall", "Onion & Potato Shed", "Fruit Market Block A"], naming: "loc" },
   // Sanitation
   SWM: { cat: "SWM", cost: [350000, 350000], years: [2017, 2024], makes: [["Roots Multiclean", "RootsSweep B S"]], ser: "SN", crit: "MEDIUM", dept: "SAN", locs: ["Parking Yard"], naming: "brand" },
   WCM: { cat: "WCM", cost: [550000, 550000], years: [2018, 2024], makes: [["Hyva", "Compact 8"]], ser: "SN", crit: "MEDIUM", dept: "SAN", locs: ["Parking Yard"], naming: "unit" },
@@ -113,7 +119,7 @@ const ROOT_VENDOR_CAT: Record<string, string> = {
 };
 
 // Assets that plausibly get personally assigned to an employee
-const ASSIGNABLE = new Set(["OTB", "CHR", "ALM", "FCB", "CNF", "DSK", "LAP", "PRN", "SCN", "UPS", "MMT", "PWS", "HPT", "SPR", "MDT"]);
+const ASSIGNABLE = new Set(["OTB", "CHR", "ALM", "FCB", "CNF", "DSK", "LAP", "PRN", "SCN", "UPS", "MMT", "PWS", "HPT", "SPR", "MDT", "BSM"]);
 // Fixed installations — always in use
 const FIXED = new Set(["WBR60", "WBR100", "ASH", "GDW", "BWL", "IRD", "DRN", "FRH", "TLT", "CSU", "RCH", "PCU", "DGS62", "DGS125", "TRF", "LTP", "SRP", "SLP", "OHT", "BRW", "BMB", "FHY", "ENK", "LED", "APB"]);
 
@@ -125,10 +131,14 @@ const APMC_TARGETS: Record<string, number> = {
 
 const IDLE_DG_APMCS = ["NSK-APM", "SOL-APM", "AMR-APM"];
 
+// Filler pads each APMC to its target. Weighted so the register reads like a
+// market yard, not an office: auction/weighing/handling gear ahead of chairs.
 const FILLER: ReadonlyArray<readonly [string, number]> = [
-  ["CHR", 40], ["OTB", 14], ["ALM", 8], ["FCB", 5], ["APB", 4], ["CNF", 1],
-  ["DSK", 6], ["PRN", 2], ["UPS", 3], ["LAP", 1], ["SCN", 1],
-  ["CCT", 4], ["SLP", 3], ["FEX", 3], ["PWS", 1], ["MMT", 1], ["HPT", 1], ["SPR", 1],
+  ["CHR", 15], ["OTB", 6], ["ALM", 4], ["FCB", 3], ["APB", 7], ["CNF", 1],
+  ["DSK", 5], ["PRN", 2], ["UPS", 3], ["LAP", 1], ["SCN", 1],
+  ["CCT", 4], ["SLP", 3], ["FEX", 3],
+  ["PWS", 5], ["MMT", 2], ["BSM", 3], ["CRT", 5], ["TRP", 3],
+  ["HPT", 3], ["TRL", 1], ["SPR", 2],
 ];
 
 function buildTemplate(rng: Rng, apmcCode: string, target: number): string[] {
@@ -144,10 +154,14 @@ function buildTemplate(rng: Rng, apmcCode: string, target: number): string[] {
   if (chance(rng, 0.7)) push("BRW");
   if (chance(rng, 0.5)) push("DRN");
   if (chance(rng, 0.6)) push("FRH");
-  if (apmcCode === "PUN-GLT" || chance(rng, 0.25)) push("CSU");
-  if (chance(rng, 0.15)) push("RCH");
-  if (chance(rng, 0.1)) push("RVN");
-  if (chance(rng, 0.15)) push("PCU");
+  // Cold chain follows the commodity belts: Pune/Nashik/Sangli/Jalgaon fruit
+  // markets always have cold storage; Jalgaon (banana) ripening chambers;
+  // Nashik/Sangli (grapes) pre-cooling.
+  const coldChainApmcs = ["PUN-GLT", "NSK-APM", "SAN-APM", "JAL-APM"];
+  if (coldChainApmcs.includes(apmcCode) || chance(rng, 0.2)) push("CSU");
+  if (apmcCode === "JAL-APM" || apmcCode === "SAN-APM" || chance(rng, 0.2)) push("RCH");
+  if (chance(rng, 0.2)) push("RVN");
+  if (apmcCode === "NSK-APM" || apmcCode === "SAN-APM" || chance(rng, 0.2)) push("PCU");
   push("ASH", randInt(rng, 1, 2));
   push("GDW", randInt(rng, 2, 3));
   push("TRL", randInt(rng, 1, 2));
@@ -156,9 +170,14 @@ function buildTemplate(rng: Rng, apmcCode: string, target: number): string[] {
   if (chance(rng, 0.2)) push("LDR");
   if (chance(rng, 0.4)) push("WTK");
   if (chance(rng, 0.4)) push("GBV");
-  push("PWS", randInt(rng, 2, 4));
-  push("MMT", randInt(rng, 1, 2));
-  if (chance(rng, 0.4)) push("GAN");
+  push("PWS", randInt(rng, 4, 7));
+  push("MMT", randInt(rng, 2, 3));
+  if (chance(rng, 0.6)) push("GAN");
+  if (apmcCode === "PUN-GLT" || apmcCode === "NSK-APM" || chance(rng, 0.5)) push("GRD", randInt(rng, 1, 2));
+  push("APB", randInt(rng, 4, 8));
+  push("BSM", randInt(rng, 2, 4));
+  push("CRT", randInt(rng, 3, 6));
+  push("TRP", randInt(rng, 2, 4));
   push("DSK", randInt(rng, 8, 14));
   push("LAP", randInt(rng, 2, 4));
   if (chance(rng, 0.4)) push("SRV");
@@ -304,6 +323,12 @@ export async function seedAssets(prisma: PrismaClient, ctx: Ctx) {
       const wordMr = g.naming === "yard" ? "यार्ड" : "युनिट";
       name = `${display} — ${word} ${u}`;
       nameMr = `${displayMr} — ${wordMr} ${dev(u)}`;
+    } else if ((g.naming === "loc" || g.naming === "locBrand") && loc) {
+      // Market-yard context: the asset is named after where it works
+      const brand = g.naming === "locBrand" && make ? ` (${make[0]})` : "";
+      const brandMr = g.naming === "locBrand" && make ? ` (${BRAND_MR[make[0]] ?? make[0]})` : "";
+      name = `${display} — ${loc.name}${brand}`;
+      nameMr = `${displayMr} — ${loc.nameMr}${brandMr}`;
     } else if (g.naming === "brand" && make) {
       name = `${display} (${make[0]})`;
       nameMr = `${displayMr} (${BRAND_MR[make[0]] ?? make[0]})`;

@@ -30,6 +30,7 @@ const TREE: Root[] = [
       { code: "PWS", name: "Platform Weighing Scale", nameMr: "प्लॅटफॉर्म वजन काटा", life: 10, method: "WDV", calib: true },
       { code: "MMT", name: "Moisture Meter", nameMr: "आर्द्रता मापक", life: 8, method: "WDV", calib: true },
       { code: "GAN", name: "Grain Analyser", nameMr: "धान्य विश्लेषक", life: 8, method: "WDV", calib: true },
+      { code: "GRD", name: "Produce Grading Machine", nameMr: "शेतमाल प्रतवारी यंत्र", life: 10, method: "WDV" },
     ],
   },
   {
@@ -102,6 +103,9 @@ const TREE: Root[] = [
       { code: "LDR", name: "Loader", nameMr: "लोडर", life: 8, method: "WDV" },
       { code: "WTK", name: "Water Tanker", nameMr: "पाण्याचा टँकर", life: 8, method: "WDV" },
       { code: "GBV", name: "Garbage Vehicle", nameMr: "कचरा वाहन", life: 8, method: "WDV" },
+      { code: "BSM", name: "Bag Stitching Machine", nameMr: "पोती शिलाई यंत्र", life: 8, method: "WDV" },
+      { code: "CRT", name: "Plastic Crates Set", nameMr: "प्लास्टिक क्रेट संच", life: 5, method: "WDV" },
+      { code: "TRP", name: "Tarpaulin Set", nameMr: "ताडपत्री संच", life: 3, method: "WDV" },
     ],
   },
   {

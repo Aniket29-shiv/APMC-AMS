@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ams-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ams_root_password
+      MYSQL_DATABASE: ams
+      MYSQL_USER: ams
+      MYSQL_PASSWORD: ams_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - ams-mysql-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pams_root_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ams-mysql-data:

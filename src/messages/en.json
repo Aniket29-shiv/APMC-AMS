@@ -1,0 +1,564 @@
+{
+  "common": {
+    "appName": "Asset Management System",
+    "appShort": "AMS",
+    "msamb": "Maharashtra State Agricultural Marketing Board",
+    "save": "Save",
+    "saveAndAddAnother": "Save & add another",
+    "cancel": "Cancel",
+    "search": "Search",
+    "export": "Export",
+    "exportExcel": "Export Excel",
+    "exportPdf": "Export PDF",
+    "print": "Print",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "close": "Close",
+    "back": "Back",
+    "new": "New",
+    "loading": "Loading…",
+    "noResults": "No records found",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "rows": "rows",
+    "of": "of",
+    "page": "Page",
+    "next": "Next",
+    "previous": "Previous",
+    "filters": "Filters",
+    "clearFilters": "Clear filters",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "total": "Total",
+    "from": "From",
+    "to": "To",
+    "download": "Download",
+    "upload": "Upload",
+    "submit": "Submit",
+    "confirm": "Confirm",
+    "required": "This field is required",
+    "select": "Select",
+    "optional": "optional",
+    "days": "days",
+    "viewAll": "View all",
+    "language": "Language",
+    "shortcuts": "Enter Next field · Ctrl+S Save · Esc Close · F2 Lookup · Ctrl+K Menu search"
+  },
+  "nav": {
+    "menu": "Module Menu",
+    "dashboard": "Dashboard",
+    "assets": "Asset Ledger",
+    "assignments": "Issue / Return",
+    "transfers": "Movement Register",
+    "maintenance": "Maintenance",
+    "audits": "Verification",
+    "disposals": "Disposal Register",
+    "procurement": "Procurement Guard",
+    "masters": "Masters",
+    "reports": "Reports",
+    "settings": "Settings",
+    "approvals": "Approvals Inbox",
+    "groups": {
+      "operations": "Operations",
+      "registers": "Registers",
+      "administration": "Administration"
+    }
+  },
+  "auth": {
+    "title": "Asset Management System",
+    "subtitle": "Maharashtra State Agricultural Marketing Board & APMCs",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "invalidCredentials": "Invalid username or password",
+    "signOut": "Sign out",
+    "profile": "Profile"
+  },
+  "statusBar": {
+    "user": "User",
+    "org": "Organisation",
+    "workDate": "Work Date",
+    "fy": "FY"
+  },
+  "menu": {
+    "title": "Module Menu",
+    "searchPlaceholder": "Search modules… (Ctrl+K)",
+    "pinned": "Pinned",
+    "recent": "Recently used",
+    "noTiles": "No modules match your search",
+    "tabs": {
+      "transactions": "Transactions",
+      "reports": "Reports",
+      "verification": "Verification",
+      "masters": "Masters",
+      "utilities": "Utilities",
+      "settings": "Settings"
+    },
+    "tiles": {
+      "assetLedger": "Asset Ledger",
+      "newAsset": "New Asset Entry",
+      "assetImport": "Asset Import (Excel)",
+      "qrLabels": "QR Label Printing",
+      "issueAsset": "Issue Entry",
+      "returnAsset": "Return Entry",
+      "transferRequest": "Transfer Entry",
+      "gatePass": "Gate Pass",
+      "workOrders": "Work Orders",
+      "breakdown": "Breakdown Entry",
+      "pmSchedules": "PM Schedules",
+      "approvals": "Approvals Inbox",
+      "procurementCheck": "Purchase Availability Check",
+      "disposalEntry": "Disposal Entry",
+      "assetRegisterReport": "Asset Register",
+      "far": "Fixed Asset Register",
+      "idleAssets": "Idle Asset Report",
+      "maintenanceCost": "Maintenance Cost Analysis",
+      "pmCompliance": "PM Compliance",
+      "warrantyExpiry": "Warranty / AMC Expiry",
+      "auditRecon": "Audit Reconciliation",
+      "scrapRevenue": "Scrap Revenue",
+      "procurementAvoidance": "Procurement Avoidance",
+      "vendorScorecard": "Vendor Scorecard",
+      "benefitRealisation": "Benefit Realisation",
+      "auditCycles": "Audit Cycles",
+      "auditScan": "Audit Scan (Mobile)",
+      "disposalRegister": "Disposal Register",
+      "categories": "Asset Categories",
+      "locations": "Locations",
+      "departments": "Departments",
+      "employees": "Employees",
+      "vendors": "Vendors",
+      "users": "Users & Roles",
+      "numberSeries": "Number Series",
+      "workDate": "Work Date",
+      "dateLock": "Date Lock",
+      "yearLock": "Year Lock Entry",
+      "carryForward": "Closing Balance Transfer",
+      "integrityCheck": "Data Integrity Check",
+      "auditLog": "Audit Log Viewer",
+      "generalSettings": "General Settings",
+      "notifications": "Notification Rules"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "kpi": {
+      "totalAssets": "Total Assets",
+      "grossValue": "Gross Book Value",
+      "underMaintenance": "Under Maintenance",
+      "idleAssets": "Idle Assets",
+      "vsPrevPeriod": "vs previous period"
+    },
+    "realisedBenefit": {
+      "title": "Realised Benefit (FY to date)",
+      "avoidedPurchases": "Purchases avoided",
+      "scrapRevenue": "Scrap revenue realised",
+      "maintenanceSaving": "Maintenance saving",
+      "total": "Total benefit"
+    },
+    "charts": {
+      "assetsByCategory": "Assets by Category",
+      "assetsByStatus": "Assets by Status",
+      "maintenanceTrend": "Maintenance Cost Trend (18 months)",
+      "assetsByApmc": "Assets by APMC"
+    },
+    "needsAttention": {
+      "title": "Needs Attention",
+      "overduePm": "Overdue preventive maintenance",
+      "calibrationOverdue": "Weighbridges past calibration",
+      "warrantyExpiring": "Warranties expiring in 45 days",
+      "unassigned": "Unassigned assets in store",
+      "pendingDisposals": "Pending disposal approvals",
+      "notFoundAudit": "Assets not found in last audit",
+      "repairFlag": "Repair cost over 60% of book value",
+      "empty": "Nothing needs attention right now"
+    },
+    "recentActivity": "Recent Activity"
+  },
+  "assets": {
+    "title": "Asset Ledger",
+    "newAsset": "New Asset",
+    "importExcel": "Import from Excel",
+    "cloneAsset": "Add similar asset",
+    "columns": {
+      "code": "Asset Code",
+      "name": "Asset Name",
+      "category": "Category",
+      "apmc": "APMC",
+      "location": "Location",
+      "department": "Department",
+      "status": "Status",
+      "condition": "Condition",
+      "criticality": "Criticality",
+      "purchaseDate": "Purchase Date",
+      "purchaseCost": "Purchase Cost",
+      "bookValue": "Book Value",
+      "custodian": "Custodian",
+      "serialNo": "Serial No.",
+      "lastMovement": "Last Movement"
+    },
+    "filters": {
+      "searchPlaceholder": "Search by name, code, serial no…",
+      "status": "Status",
+      "category": "Category",
+      "apmc": "APMC",
+      "condition": "Condition"
+    },
+    "form": {
+      "createTitle": "New Asset Entry",
+      "editTitle": "Edit Asset",
+      "sections": {
+        "identification": "Identification",
+        "financial": "Financial",
+        "locationCustody": "Location & Custody",
+        "documents": "Documents & Tagging"
+      },
+      "fields": {
+        "name": "Asset Name (English)",
+        "nameMr": "Asset Name (Marathi)",
+        "category": "Category",
+        "serialNo": "Serial Number",
+        "model": "Model",
+        "manufacturer": "Manufacturer",
+        "criticality": "Criticality",
+        "condition": "Condition",
+        "status": "Status",
+        "purchaseDate": "Purchase Date",
+        "purchaseOrderNo": "Purchase Order No.",
+        "invoiceNo": "Invoice No.",
+        "purchaseCost": "Purchase Cost (₹)",
+        "gstAmount": "GST Amount (₹)",
+        "capitalisedValue": "Capitalised Value (₹)",
+        "vendor": "Vendor",
+        "fundingSource": "Funding Source",
+        "warrantyStart": "Warranty Start",
+        "warrantyEnd": "Warranty End",
+        "amcStart": "AMC Start",
+        "amcEnd": "AMC End",
+        "usefulLifeYears": "Useful Life (years)",
+        "salvageValue": "Salvage Value (₹)",
+        "depreciationMethod": "Depreciation Method",
+        "insurancePolicyNo": "Insurance Policy No.",
+        "insuranceExpiry": "Insurance Expiry",
+        "organisation": "APMC / Office",
+        "location": "Location",
+        "department": "Department",
+        "photo": "Photograph",
+        "remarks": "Remarks"
+      },
+      "reviewAndSave": "Review & Save",
+      "created": "Asset {code} created",
+      "updated": "Asset updated",
+      "duplicateWarning": "Possible duplicate: an asset with this serial number and model already exists ({code})"
+    },
+    "import": {
+      "title": "Asset Import (Excel)",
+      "downloadTemplate": "Download template",
+      "chooseFile": "Choose .xlsx file",
+      "dryRun": "Validate (dry run)",
+      "commit": "Import {count} rows",
+      "totalRows": "Rows in file",
+      "validRows": "Valid rows",
+      "errorRows": "Rows with errors",
+      "rowNo": "Row",
+      "errors": "Errors",
+      "success": "{count} assets imported successfully",
+      "fixErrors": "Fix the listed rows in the file and validate again — nothing was imported.",
+      "help": "Download the template, fill one row per asset, validate, then import. The Reference sheet inside the template lists all valid codes."
+    },
+    "detail": {
+      "tabs": {
+        "overview": "Overview",
+        "assignments": "Assignment History",
+        "maintenance": "Maintenance",
+        "documents": "Documents",
+        "depreciation": "Depreciation",
+        "auditTrail": "Audit Trail",
+        "linked": "Linked Assets"
+      },
+      "rail": {
+        "custodian": "Current Custodian",
+        "location": "Location",
+        "vendor": "Vendor",
+        "warranty": "Warranty",
+        "warrantyDaysLeft": "{days} days left",
+        "warrantyExpired": "Expired",
+        "bookValue": "Current Book Value",
+        "purchaseCost": "Purchase Cost"
+      },
+      "actions": {
+        "assign": "Assign",
+        "transfer": "Transfer",
+        "maintenance": "Report Issue",
+        "dispose": "Propose Disposal",
+        "printLabel": "Print QR Label"
+      },
+      "noHistory": "No records yet"
+    }
+  },
+  "enums": {
+    "status": {
+      "IN_STORE": "In Store",
+      "ASSIGNED": "Assigned",
+      "IN_USE": "In Use",
+      "UNDER_MAINTENANCE": "Under Maintenance",
+      "IDLE": "Idle",
+      "IN_TRANSIT": "In Transit",
+      "LOST": "Lost",
+      "SCRAP_PROPOSED": "Scrap Proposed",
+      "DISPOSED": "Disposed",
+      "WRITTEN_OFF": "Written Off"
+    },
+    "condition": {
+      "NEW": "New",
+      "GOOD": "Good",
+      "FAIR": "Fair",
+      "POOR": "Poor",
+      "UNSERVICEABLE": "Unserviceable"
+    },
+    "criticality": {
+      "CRITICAL": "Critical",
+      "HIGH": "High",
+      "MEDIUM": "Medium",
+      "LOW": "Low"
+    },
+    "fundingSource": {
+      "STATE_PLAN": "State Plan",
+      "CENTRAL_SCHEME": "Central Scheme",
+      "APMC_OWN_FUND": "APMC Own Fund",
+      "RKVY": "RKVY",
+      "AMRUT": "AMRUT",
+      "CSR": "CSR",
+      "OTHER": "Other"
+    },
+    "depreciationMethod": {
+      "SLM": "Straight Line (SLM)",
+      "WDV": "Written Down Value (WDV)"
+    }
+  },
+  "reportsExtra": {
+    "indexTitle": "Reports",
+    "idleDays": "Idle days",
+    "daysToExpiry": "Days to expiry",
+    "warrantyType": "Type",
+    "buyer": "Buyer",
+    "receiptNo": "Receipt No.",
+    "realisedAmount": "Realised Amount",
+    "saleDate": "Sale Date",
+    "originalCost": "Original Cost",
+    "recoveryPct": "Recovery %",
+    "expected": "Expected",
+    "scanned": "Scanned",
+    "result": "Result",
+    "cycle": "Audit Cycle",
+    "totalRealised": "Total realised",
+    "noMovementSince": "No movement since",
+    "plannedTitle": "Planned module",
+    "plannedBody": "This module is scheduled for a later build phase and is intentionally not shown as a working screen. Nothing here is mocked.",
+    "plannedPhase": "Planned: {phase}"
+  },
+  "registers": {
+    "shared": {
+      "records": "{count} records",
+      "pageOf": "Page {page} of {pages}",
+      "asset": "Asset",
+      "apmc": "APMC",
+      "status": "Status",
+      "type": "Type",
+      "active": "Active",
+      "overdue": "Overdue",
+      "assigneeType": {
+        "EMPLOYEE": "Employee",
+        "DEPARTMENT": "Department",
+        "LOCATION": "Location"
+      }
+    },
+    "assignments": {
+      "title": "Issue / Return Register",
+      "tabs": {
+        "all": "All",
+        "active": "Active"
+      },
+      "columns": {
+        "memoNo": "Memo No.",
+        "custodian": "Custodian",
+        "issued": "Issued",
+        "due": "Due",
+        "returned": "Returned",
+        "condition": "Issue / Return Condition"
+      },
+      "empty": "No issue entries recorded yet"
+    },
+    "transfers": {
+      "title": "Movement Register",
+      "columns": {
+        "transferNo": "Transfer No.",
+        "fromTo": "From → To",
+        "gatePassNo": "Gate Pass No.",
+        "dispatched": "Dispatched",
+        "received": "Received"
+      },
+      "status": {
+        "REQUESTED": "Requested",
+        "APPROVED": "Approved",
+        "IN_TRANSIT": "In Transit",
+        "RECEIVED": "Received",
+        "REJECTED": "Rejected"
+      },
+      "empty": "No transfers have been recorded yet. New transfer entries will appear here."
+    },
+    "maintenance": {
+      "title": "Maintenance Register",
+      "summary": {
+        "open": "Open",
+        "assigned": "Assigned",
+        "inProgress": "In Progress",
+        "overduePm": "Overdue PM / Inspection",
+        "overdueCalibration": "Overdue Calibration"
+      },
+      "tabs": {
+        "workOrders": "Work Orders",
+        "overdue": "Overdue Schedules",
+        "calibration": "Overdue Calibration"
+      },
+      "columns": {
+        "woNumber": "WO No.",
+        "priority": "Priority",
+        "reported": "Reported",
+        "scheduled": "Scheduled",
+        "completed": "Completed",
+        "totalCost": "Total Cost",
+        "vendorAssignee": "Vendor / Assignee",
+        "scheduleName": "Schedule",
+        "frequencyDays": "Frequency (days)",
+        "nextDue": "Next Due",
+        "daysOverdue": "Days Overdue"
+      },
+      "woType": {
+        "PREVENTIVE": "Preventive",
+        "BREAKDOWN": "Breakdown",
+        "CALIBRATION": "Calibration",
+        "INSPECTION": "Inspection"
+      },
+      "woStatus": {
+        "OPEN": "Open",
+        "ASSIGNED": "Assigned",
+        "IN_PROGRESS": "In Progress",
+        "ON_HOLD": "On Hold",
+        "COMPLETED": "Completed",
+        "VERIFIED": "Verified",
+        "CANCELLED": "Cancelled"
+      },
+      "priority": {
+        "CRITICAL": "Critical",
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low"
+      },
+      "empty": "No work orders recorded yet",
+      "emptySchedules": "No overdue schedules — everything is on track"
+    },
+    "audits": {
+      "title": "Verification Register",
+      "columns": {
+        "name": "Cycle Name",
+        "period": "Period",
+        "progress": "Progress",
+        "found": "Found",
+        "notFound": "Not Found",
+        "misplaced": "Misplaced"
+      },
+      "status": {
+        "PLANNED": "Planned",
+        "IN_PROGRESS": "In Progress",
+        "CLOSED": "Closed"
+      },
+      "scannedOf": "{scanned}/{total} scanned",
+      "empty": "No audit cycles recorded yet"
+    },
+    "disposals": {
+      "title": "Disposal Register",
+      "tabs": {
+        "all": "All",
+        "pending": "Pending Approval",
+        "completed": "Completed"
+      },
+      "columns": {
+        "requestNo": "Request No.",
+        "items": "Items",
+        "reason": "Reason",
+        "method": "Method",
+        "reservePrice": "Reserve Price",
+        "realisedAmount": "Realised Amount",
+        "saleDate": "Sale Date"
+      },
+      "reason": {
+        "OBSOLETE": "Obsolete",
+        "BEYOND_ECONOMIC_REPAIR": "Beyond Economic Repair",
+        "DAMAGED": "Damaged",
+        "LOST": "Lost",
+        "SURPLUS": "Surplus"
+      },
+      "method": {
+        "AUCTION": "Auction",
+        "E_AUCTION": "e-Auction",
+        "BUYBACK": "Buyback",
+        "SCRAP_SALE": "Scrap Sale",
+        "TRANSFER": "Transfer",
+        "WRITE_OFF": "Write-off"
+      },
+      "status": {
+        "DRAFT": "Draft",
+        "PENDING_APPROVAL": "Pending Approval",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "COMPLETED": "Completed"
+      },
+      "totalRealised": "Total realised for current view",
+      "empty": "No disposal requests recorded yet"
+    },
+    "procurement": {
+      "title": "Procurement Guard Register",
+      "avoidedTotal": "Avoided expenditure (total)",
+      "columns": {
+        "intentNo": "Intent No.",
+        "requestedItem": "Requested Item",
+        "quantity": "Qty",
+        "estUnitCost": "Est. Unit Cost",
+        "suppressedValue": "Suppressed Value",
+        "outcome": "Outcome"
+      },
+      "status": {
+        "DRAFT": "Draft",
+        "AVAILABILITY_CHECKED": "Availability Checked",
+        "JUSTIFIED": "Justified",
+        "CONVERTED_TO_TRANSFER": "Converted to Transfer",
+        "APPROVED": "Approved",
+        "CANCELLED": "Cancelled"
+      },
+      "empty": "No procurement intents recorded yet"
+    }
+  },
+  "period": {
+    "workDateTitle": "Work Date",
+    "workDateHelp": "Effective transaction date for this session",
+    "workDateChanged": "Work date set to {date}",
+    "fyTitle": "Financial Year Control",
+    "yearLock": "Year Lock Entry",
+    "dateLock": "Date Lock",
+    "dateLockHelp": "Entries dated before the cut-off are barred within the open financial year.",
+    "locked": "Locked",
+    "open": "Open",
+    "lockFy": "Lock this financial year",
+    "unlockFy": "Unlock",
+    "lockReason": "Reason (recorded in audit log)",
+    "fyLockedError": "FY {fy} is locked. No transactions can be dated within it.",
+    "dateLockedError": "Back-dated entries before {date} are barred by the Date Lock.",
+    "carryForward": "Closing Balance Transfer",
+    "lockConfirm": "Locking FY {fy} bars all create/edit/delete of transactions dated in it. Continue?"
+  }
+}

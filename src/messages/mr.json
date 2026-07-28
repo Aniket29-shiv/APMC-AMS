@@ -1,0 +1,564 @@
+{
+  "common": {
+    "appName": "मालमत्ता व्यवस्थापन प्रणाली",
+    "appShort": "AMS",
+    "msamb": "महाराष्ट्र राज्य कृषि पणन मंडळ",
+    "save": "जतन करा",
+    "saveAndAddAnother": "जतन करा व आणखी जोडा",
+    "cancel": "रद्द करा",
+    "search": "शोधा",
+    "export": "निर्यात",
+    "exportExcel": "एक्सेल निर्यात",
+    "exportPdf": "पीडीएफ निर्यात",
+    "print": "छापा",
+    "actions": "क्रिया",
+    "edit": "संपादन",
+    "delete": "हटवा",
+    "view": "पहा",
+    "close": "बंद करा",
+    "back": "मागे",
+    "new": "नवीन",
+    "loading": "लोड होत आहे…",
+    "noResults": "नोंदी आढळल्या नाहीत",
+    "error": "काहीतरी चूक झाली",
+    "retry": "पुन्हा प्रयत्न करा",
+    "rows": "नोंदी",
+    "of": "पैकी",
+    "page": "पृष्ठ",
+    "next": "पुढील",
+    "previous": "मागील",
+    "filters": "गाळण्या",
+    "clearFilters": "गाळण्या काढा",
+    "all": "सर्व",
+    "yes": "होय",
+    "no": "नाही",
+    "total": "एकूण",
+    "from": "पासून",
+    "to": "पर्यंत",
+    "download": "डाउनलोड",
+    "upload": "अपलोड",
+    "submit": "सादर करा",
+    "confirm": "निश्चित करा",
+    "required": "हे क्षेत्र आवश्यक आहे",
+    "select": "निवडा",
+    "optional": "ऐच्छिक",
+    "days": "दिवस",
+    "viewAll": "सर्व पहा",
+    "language": "भाषा",
+    "shortcuts": "Enter पुढील क्षेत्र · Ctrl+S जतन · Esc बंद · F2 शोध · Ctrl+K मेनू शोध"
+  },
+  "nav": {
+    "menu": "मुख्य मेनू",
+    "dashboard": "डॅशबोर्ड",
+    "assets": "मालमत्ता खतावणी",
+    "assignments": "वाटप / परतावा",
+    "transfers": "हालचाल नोंदवही",
+    "maintenance": "देखभाल",
+    "audits": "पडताळणी",
+    "disposals": "निर्लेखन नोंदवही",
+    "procurement": "खरेदी तपासणी",
+    "masters": "मास्टर्स",
+    "reports": "अहवाल",
+    "settings": "सेटिंग्ज",
+    "approvals": "मंजुरी कक्ष",
+    "groups": {
+      "operations": "कामकाज",
+      "registers": "नोंदवह्या",
+      "administration": "प्रशासन"
+    }
+  },
+  "auth": {
+    "title": "मालमत्ता व्यवस्थापन प्रणाली",
+    "subtitle": "महाराष्ट्र राज्य कृषि पणन मंडळ व बाजार समित्या",
+    "username": "वापरकर्तानाव",
+    "password": "संकेतशब्द",
+    "signIn": "प्रवेश करा",
+    "signingIn": "प्रवेश करत आहे…",
+    "invalidCredentials": "चुकीचे वापरकर्तानाव किंवा संकेतशब्द",
+    "signOut": "बाहेर पडा",
+    "profile": "प्रोफाइल"
+  },
+  "statusBar": {
+    "user": "वापरकर्ता",
+    "org": "संस्था",
+    "workDate": "कार्य दिनांक",
+    "fy": "आर्थिक वर्ष"
+  },
+  "menu": {
+    "title": "मुख्य मेनू",
+    "searchPlaceholder": "मॉड्यूल शोधा… (Ctrl+K)",
+    "pinned": "पिन केलेले",
+    "recent": "अलीकडे वापरलेले",
+    "noTiles": "शोधाशी जुळणारे मॉड्यूल नाहीत",
+    "tabs": {
+      "transactions": "व्यवहार",
+      "reports": "अहवाल",
+      "verification": "पडताळणी",
+      "masters": "मास्टर्स",
+      "utilities": "उपयोगिता",
+      "settings": "सेटिंग्ज"
+    },
+    "tiles": {
+      "assetLedger": "मालमत्ता खतावणी",
+      "newAsset": "नवीन मालमत्ता नोंद",
+      "assetImport": "मालमत्ता आयात (एक्सेल)",
+      "qrLabels": "QR लेबल छपाई",
+      "issueAsset": "वाटप नोंद",
+      "returnAsset": "परतावा नोंद",
+      "transferRequest": "हस्तांतरण नोंद",
+      "gatePass": "गेट पास",
+      "workOrders": "कार्य आदेश",
+      "breakdown": "बिघाड नोंद",
+      "pmSchedules": "प्रतिबंधात्मक देखभाल वेळापत्रक",
+      "approvals": "मंजुरी कक्ष",
+      "procurementCheck": "खरेदी उपलब्धता तपासणी",
+      "disposalEntry": "निर्लेखन नोंद",
+      "assetRegisterReport": "मालमत्ता नोंदवही",
+      "far": "स्थिर मालमत्ता नोंदवही",
+      "idleAssets": "निष्क्रिय मालमत्ता अहवाल",
+      "maintenanceCost": "देखभाल खर्च विश्लेषण",
+      "pmCompliance": "देखभाल अनुपालन",
+      "warrantyExpiry": "वॉरंटी / AMC समाप्ती",
+      "auditRecon": "पडताळणी ताळमेळ",
+      "scrapRevenue": "भंगार महसूल",
+      "procurementAvoidance": "टाळलेली खरेदी",
+      "vendorScorecard": "पुरवठादार मूल्यांकन",
+      "benefitRealisation": "लाभ प्राप्ती",
+      "auditCycles": "पडताळणी चक्रे",
+      "auditScan": "पडताळणी स्कॅन (मोबाईल)",
+      "disposalRegister": "निर्लेखन नोंदवही",
+      "categories": "मालमत्ता वर्ग",
+      "locations": "स्थाने",
+      "departments": "विभाग",
+      "employees": "कर्मचारी",
+      "vendors": "पुरवठादार",
+      "users": "वापरकर्ते व भूमिका",
+      "numberSeries": "क्रमांक मालिका",
+      "workDate": "कार्य दिनांक",
+      "dateLock": "दिनांक लॉक",
+      "yearLock": "वर्ष लॉक नोंद",
+      "carryForward": "अंतिम शिल्लक हस्तांतरण",
+      "integrityCheck": "डेटा अखंडता तपासणी",
+      "auditLog": "लेखापरीक्षण नोंद",
+      "generalSettings": "सामान्य सेटिंग्ज",
+      "notifications": "सूचना नियम"
+    }
+  },
+  "dashboard": {
+    "title": "डॅशबोर्ड",
+    "kpi": {
+      "totalAssets": "एकूण मालमत्ता",
+      "grossValue": "एकूण पुस्तकी मूल्य",
+      "underMaintenance": "देखभालीत",
+      "idleAssets": "निष्क्रिय मालमत्ता",
+      "vsPrevPeriod": "मागील कालावधीच्या तुलनेत"
+    },
+    "realisedBenefit": {
+      "title": "प्राप्त लाभ (चालू आर्थिक वर्ष)",
+      "avoidedPurchases": "टाळलेल्या खरेदी",
+      "scrapRevenue": "प्राप्त भंगार महसूल",
+      "maintenanceSaving": "देखभाल बचत",
+      "total": "एकूण लाभ"
+    },
+    "charts": {
+      "assetsByCategory": "वर्गानुसार मालमत्ता",
+      "assetsByStatus": "स्थितीनुसार मालमत्ता",
+      "maintenanceTrend": "देखभाल खर्च कल (१८ महिने)",
+      "assetsByApmc": "बाजार समितीनुसार मालमत्ता"
+    },
+    "needsAttention": {
+      "title": "लक्ष आवश्यक",
+      "overduePm": "थकीत प्रतिबंधात्मक देखभाल",
+      "calibrationOverdue": "अंशांकन थकीत वजनकाटे",
+      "warrantyExpiring": "४५ दिवसांत संपणाऱ्या वॉरंटी",
+      "unassigned": "भांडारातील वाटप न झालेल्या मालमत्ता",
+      "pendingDisposals": "प्रलंबित निर्लेखन मंजुरी",
+      "notFoundAudit": "मागील पडताळणीत न सापडलेल्या मालमत्ता",
+      "repairFlag": "पुस्तकी मूल्याच्या ६०% पेक्षा जास्त दुरुस्ती खर्च",
+      "empty": "सध्या लक्ष देण्यासारखे काही नाही"
+    },
+    "recentActivity": "अलीकडील घडामोडी"
+  },
+  "assets": {
+    "title": "मालमत्ता खतावणी",
+    "newAsset": "नवीन मालमत्ता",
+    "importExcel": "एक्सेलमधून आयात",
+    "cloneAsset": "तत्सम मालमत्ता जोडा",
+    "columns": {
+      "code": "मालमत्ता क्रमांक",
+      "name": "मालमत्तेचे नाव",
+      "category": "वर्ग",
+      "apmc": "बाजार समिती",
+      "location": "स्थान",
+      "department": "विभाग",
+      "status": "स्थिती",
+      "condition": "अवस्था",
+      "criticality": "महत्त्व",
+      "purchaseDate": "खरेदी दिनांक",
+      "purchaseCost": "खरेदी किंमत",
+      "bookValue": "पुस्तकी मूल्य",
+      "custodian": "ताबेदार",
+      "serialNo": "अनुक्रमांक",
+      "lastMovement": "शेवटची हालचाल"
+    },
+    "filters": {
+      "searchPlaceholder": "नाव, क्रमांक, अनुक्रमांकाने शोधा…",
+      "status": "स्थिती",
+      "category": "वर्ग",
+      "apmc": "बाजार समिती",
+      "condition": "अवस्था"
+    },
+    "form": {
+      "createTitle": "नवीन मालमत्ता नोंद",
+      "editTitle": "मालमत्ता संपादन",
+      "sections": {
+        "identification": "ओळख",
+        "financial": "आर्थिक",
+        "locationCustody": "स्थान व ताबा",
+        "documents": "कागदपत्रे व टॅगिंग"
+      },
+      "fields": {
+        "name": "मालमत्तेचे नाव (इंग्रजी)",
+        "nameMr": "मालमत्तेचे नाव (मराठी)",
+        "category": "वर्ग",
+        "serialNo": "अनुक्रमांक",
+        "model": "मॉडेल",
+        "manufacturer": "उत्पादक",
+        "criticality": "महत्त्व",
+        "condition": "अवस्था",
+        "status": "स्थिती",
+        "purchaseDate": "खरेदी दिनांक",
+        "purchaseOrderNo": "खरेदी आदेश क्र.",
+        "invoiceNo": "देयक क्र.",
+        "purchaseCost": "खरेदी किंमत (₹)",
+        "gstAmount": "जीएसटी रक्कम (₹)",
+        "capitalisedValue": "भांडवली मूल्य (₹)",
+        "vendor": "पुरवठादार",
+        "fundingSource": "निधी स्रोत",
+        "warrantyStart": "वॉरंटी प्रारंभ",
+        "warrantyEnd": "वॉरंटी समाप्ती",
+        "amcStart": "AMC प्रारंभ",
+        "amcEnd": "AMC समाप्ती",
+        "usefulLifeYears": "उपयुक्त आयुष्य (वर्षे)",
+        "salvageValue": "अवशेष मूल्य (₹)",
+        "depreciationMethod": "घसारा पद्धत",
+        "insurancePolicyNo": "विमा पॉलिसी क्र.",
+        "insuranceExpiry": "विमा समाप्ती",
+        "organisation": "बाजार समिती / कार्यालय",
+        "location": "स्थान",
+        "department": "विभाग",
+        "photo": "छायाचित्र",
+        "remarks": "शेरा"
+      },
+      "reviewAndSave": "तपासा व जतन करा",
+      "created": "मालमत्ता {code} तयार झाली",
+      "updated": "मालमत्ता अद्ययावत झाली",
+      "duplicateWarning": "संभाव्य द्विरुक्ती: या अनुक्रमांक व मॉडेलची मालमत्ता आधीच अस्तित्वात आहे ({code})"
+    },
+    "import": {
+      "title": "मालमत्ता आयात (एक्सेल)",
+      "downloadTemplate": "टेम्पलेट डाउनलोड करा",
+      "chooseFile": ".xlsx फाईल निवडा",
+      "dryRun": "तपासणी करा (ड्राय रन)",
+      "commit": "{count} नोंदी आयात करा",
+      "totalRows": "फाईलमधील नोंदी",
+      "validRows": "वैध नोंदी",
+      "errorRows": "त्रुटी असलेल्या नोंदी",
+      "rowNo": "ओळ",
+      "errors": "त्रुटी",
+      "success": "{count} मालमत्ता यशस्वीरीत्या आयात झाल्या",
+      "fixErrors": "फाईलमधील नमूद ओळी दुरुस्त करून पुन्हा तपासा — काहीही आयात झाले नाही.",
+      "help": "टेम्पलेट डाउनलोड करा, प्रत्येक मालमत्तेसाठी एक ओळ भरा, तपासणी करा आणि नंतर आयात करा. टेम्पलेटमधील Reference पत्रकात सर्व वैध कोड दिले आहेत."
+    },
+    "detail": {
+      "tabs": {
+        "overview": "आढावा",
+        "assignments": "वाटप इतिहास",
+        "maintenance": "देखभाल",
+        "documents": "कागदपत्रे",
+        "depreciation": "घसारा",
+        "auditTrail": "लेखापरीक्षण माग",
+        "linked": "संलग्न मालमत्ता"
+      },
+      "rail": {
+        "custodian": "सध्याचा ताबेदार",
+        "location": "स्थान",
+        "vendor": "पुरवठादार",
+        "warranty": "वॉरंटी",
+        "warrantyDaysLeft": "{days} दिवस शिल्लक",
+        "warrantyExpired": "संपली",
+        "bookValue": "सध्याचे पुस्तकी मूल्य",
+        "purchaseCost": "खरेदी किंमत"
+      },
+      "actions": {
+        "assign": "वाटप करा",
+        "transfer": "हस्तांतरण",
+        "maintenance": "बिघाड नोंदवा",
+        "dispose": "निर्लेखन प्रस्ताव",
+        "printLabel": "QR लेबल छापा"
+      },
+      "noHistory": "अद्याप नोंदी नाहीत"
+    }
+  },
+  "enums": {
+    "status": {
+      "IN_STORE": "भांडारात",
+      "ASSIGNED": "वाटप केलेले",
+      "IN_USE": "वापरात",
+      "UNDER_MAINTENANCE": "देखभालीत",
+      "IDLE": "निष्क्रिय",
+      "IN_TRANSIT": "मार्गस्थ",
+      "LOST": "गहाळ",
+      "SCRAP_PROPOSED": "भंगार प्रस्तावित",
+      "DISPOSED": "निर्लेखित",
+      "WRITTEN_OFF": "अपलेखित"
+    },
+    "condition": {
+      "NEW": "नवीन",
+      "GOOD": "चांगली",
+      "FAIR": "साधारण",
+      "POOR": "खराब",
+      "UNSERVICEABLE": "निरुपयोगी"
+    },
+    "criticality": {
+      "CRITICAL": "अत्यावश्यक",
+      "HIGH": "उच्च",
+      "MEDIUM": "मध्यम",
+      "LOW": "कमी"
+    },
+    "fundingSource": {
+      "STATE_PLAN": "राज्य योजना",
+      "CENTRAL_SCHEME": "केंद्रीय योजना",
+      "APMC_OWN_FUND": "बाजार समिती स्वनिधी",
+      "RKVY": "रा.कृ.वि.यो.",
+      "AMRUT": "अमृत",
+      "CSR": "सी.एस.आर.",
+      "OTHER": "इतर"
+    },
+    "depreciationMethod": {
+      "SLM": "सरळ रेषा पद्धत (SLM)",
+      "WDV": "घटत्या मूल्याची पद्धत (WDV)"
+    }
+  },
+  "reportsExtra": {
+    "indexTitle": "अहवाल",
+    "idleDays": "निष्क्रिय दिवस",
+    "daysToExpiry": "समाप्तीचे दिवस",
+    "warrantyType": "प्रकार",
+    "buyer": "खरेदीदार",
+    "receiptNo": "पावती क्र.",
+    "realisedAmount": "प्राप्त रक्कम",
+    "saleDate": "विक्री दिनांक",
+    "originalCost": "मूळ किंमत",
+    "recoveryPct": "वसुली %",
+    "expected": "अपेक्षित",
+    "scanned": "स्कॅन केलेले",
+    "result": "निकाल",
+    "cycle": "पडताळणी चक्र",
+    "totalRealised": "एकूण प्राप्त",
+    "noMovementSince": "पासून हालचाल नाही",
+    "plannedTitle": "नियोजित मॉड्यूल",
+    "plannedBody": "हे मॉड्यूल पुढील टप्प्यात बांधले जाणार आहे आणि जाणीवपूर्वक कार्यरत स्क्रीन म्हणून दाखवलेले नाही. येथे काहीही बनावट नाही.",
+    "plannedPhase": "नियोजित: {phase}"
+  },
+  "registers": {
+    "shared": {
+      "records": "{count} नोंदी",
+      "pageOf": "{pages} पैकी पृष्ठ {page}",
+      "asset": "मालमत्ता",
+      "apmc": "बाजार समिती",
+      "status": "स्थिती",
+      "type": "प्रकार",
+      "active": "सक्रिय",
+      "overdue": "थकीत",
+      "assigneeType": {
+        "EMPLOYEE": "कर्मचारी",
+        "DEPARTMENT": "विभाग",
+        "LOCATION": "स्थान"
+      }
+    },
+    "assignments": {
+      "title": "वाटप / परतावा नोंदवही",
+      "tabs": {
+        "all": "सर्व",
+        "active": "सक्रिय"
+      },
+      "columns": {
+        "memoNo": "मेमो क्र.",
+        "custodian": "ताबेदार",
+        "issued": "वाटप दिनांक",
+        "due": "देय दिनांक",
+        "returned": "परतावा",
+        "condition": "वाटप / परतावा अवस्था"
+      },
+      "empty": "अद्याप वाटप नोंदी नाहीत"
+    },
+    "transfers": {
+      "title": "हालचाल नोंदवही",
+      "columns": {
+        "transferNo": "हस्तांतरण क्र.",
+        "fromTo": "कोठून → कोठे",
+        "gatePassNo": "गेट पास क्र.",
+        "dispatched": "रवाना दिनांक",
+        "received": "प्राप्त दिनांक"
+      },
+      "status": {
+        "REQUESTED": "विनंती केलेले",
+        "APPROVED": "मंजूर",
+        "IN_TRANSIT": "मार्गस्थ",
+        "RECEIVED": "प्राप्त",
+        "REJECTED": "नाकारलेले"
+      },
+      "empty": "अद्याप कोणतेही हस्तांतरण नोंदलेले नाही. नवीन हस्तांतरण नोंदी येथे दिसतील."
+    },
+    "maintenance": {
+      "title": "देखभाल नोंदवही",
+      "summary": {
+        "open": "खुले",
+        "assigned": "नेमून दिलेले",
+        "inProgress": "प्रगतीपथावर",
+        "overduePm": "थकीत प्रतिबंधात्मक / तपासणी",
+        "overdueCalibration": "थकीत अंशांकन"
+      },
+      "tabs": {
+        "workOrders": "कार्य आदेश",
+        "overdue": "थकीत वेळापत्रके",
+        "calibration": "थकीत अंशांकन"
+      },
+      "columns": {
+        "woNumber": "कार्य आदेश क्र.",
+        "priority": "प्राधान्य",
+        "reported": "नोंद दिनांक",
+        "scheduled": "नियोजित दिनांक",
+        "completed": "पूर्ण दिनांक",
+        "totalCost": "एकूण खर्च",
+        "vendorAssignee": "पुरवठादार / नेमलेले",
+        "scheduleName": "वेळापत्रक",
+        "frequencyDays": "वारंवारता (दिवस)",
+        "nextDue": "पुढील देय दिनांक",
+        "daysOverdue": "थकीत दिवस"
+      },
+      "woType": {
+        "PREVENTIVE": "प्रतिबंधात्मक",
+        "BREAKDOWN": "बिघाड",
+        "CALIBRATION": "अंशांकन",
+        "INSPECTION": "तपासणी"
+      },
+      "woStatus": {
+        "OPEN": "खुला",
+        "ASSIGNED": "नेमून दिलेला",
+        "IN_PROGRESS": "प्रगतीपथावर",
+        "ON_HOLD": "स्थगित",
+        "COMPLETED": "पूर्ण",
+        "VERIFIED": "पडताळलेला",
+        "CANCELLED": "रद्द"
+      },
+      "priority": {
+        "CRITICAL": "अत्यावश्यक",
+        "HIGH": "उच्च",
+        "MEDIUM": "मध्यम",
+        "LOW": "कमी"
+      },
+      "empty": "अद्याप कार्य आदेश नाहीत",
+      "emptySchedules": "कोणतेही थकीत वेळापत्रक नाही — सर्व नियोजनानुसार सुरू आहे"
+    },
+    "audits": {
+      "title": "पडताळणी नोंदवही",
+      "columns": {
+        "name": "चक्राचे नाव",
+        "period": "कालावधी",
+        "progress": "प्रगती",
+        "found": "सापडले",
+        "notFound": "सापडले नाही",
+        "misplaced": "जागा बदललेले"
+      },
+      "status": {
+        "PLANNED": "नियोजित",
+        "IN_PROGRESS": "प्रगतीपथावर",
+        "CLOSED": "बंद"
+      },
+      "scannedOf": "{total} पैकी {scanned} स्कॅन",
+      "empty": "अद्याप पडताळणी चक्रे नाहीत"
+    },
+    "disposals": {
+      "title": "निर्लेखन नोंदवही",
+      "tabs": {
+        "all": "सर्व",
+        "pending": "मंजुरी प्रलंबित",
+        "completed": "पूर्ण"
+      },
+      "columns": {
+        "requestNo": "विनंती क्र.",
+        "items": "मालमत्ता संख्या",
+        "reason": "कारण",
+        "method": "पद्धत",
+        "reservePrice": "राखीव किंमत",
+        "realisedAmount": "प्राप्त रक्कम",
+        "saleDate": "विक्री दिनांक"
+      },
+      "reason": {
+        "OBSOLETE": "कालबाह्य",
+        "BEYOND_ECONOMIC_REPAIR": "दुरुस्ती अलाभदायक",
+        "DAMAGED": "नुकसानग्रस्त",
+        "LOST": "गहाळ",
+        "SURPLUS": "अतिरिक्त"
+      },
+      "method": {
+        "AUCTION": "लिलाव",
+        "E_AUCTION": "ई-लिलाव",
+        "BUYBACK": "परत खरेदी",
+        "SCRAP_SALE": "भंगार विक्री",
+        "TRANSFER": "हस्तांतरण",
+        "WRITE_OFF": "अपलेखन"
+      },
+      "status": {
+        "DRAFT": "मसुदा",
+        "PENDING_APPROVAL": "मंजुरी प्रलंबित",
+        "APPROVED": "मंजूर",
+        "REJECTED": "नाकारलेले",
+        "COMPLETED": "पूर्ण"
+      },
+      "totalRealised": "सध्याच्या निवडीसाठी एकूण प्राप्त रक्कम",
+      "empty": "अद्याप निर्लेखन विनंत्या नाहीत"
+    },
+    "procurement": {
+      "title": "खरेदी तपासणी नोंदवही",
+      "avoidedTotal": "टाळलेला खर्च (एकूण)",
+      "columns": {
+        "intentNo": "मागणी क्र.",
+        "requestedItem": "मागितलेली वस्तू",
+        "quantity": "संख्या",
+        "estUnitCost": "अंदाजे एकक किंमत",
+        "suppressedValue": "टाळलेले खरेदी मूल्य",
+        "outcome": "निकाल"
+      },
+      "status": {
+        "DRAFT": "मसुदा",
+        "AVAILABILITY_CHECKED": "उपलब्धता तपासलेली",
+        "JUSTIFIED": "समर्थित",
+        "CONVERTED_TO_TRANSFER": "हस्तांतरणात रूपांतरित",
+        "APPROVED": "मंजूर",
+        "CANCELLED": "रद्द"
+      },
+      "empty": "अद्याप खरेदी मागण्या नाहीत"
+    }
+  },
+  "period": {
+    "workDateTitle": "कार्य दिनांक",
+    "workDateHelp": "या सत्रासाठी प्रभावी व्यवहार दिनांक",
+    "workDateChanged": "कार्य दिनांक {date} निश्चित झाला",
+    "fyTitle": "आर्थिक वर्ष नियंत्रण",
+    "yearLock": "वर्ष लॉक नोंद",
+    "dateLock": "दिनांक लॉक",
+    "dateLockHelp": "खुल्या आर्थिक वर्षात कट-ऑफ दिनांकापूर्वीच्या नोंदी करता येणार नाहीत.",
+    "locked": "लॉक केलेले",
+    "open": "खुले",
+    "lockFy": "हे आर्थिक वर्ष लॉक करा",
+    "unlockFy": "अनलॉक करा",
+    "lockReason": "कारण (लेखापरीक्षण नोंदीत नोंदवले जाईल)",
+    "fyLockedError": "आर्थिक वर्ष {fy} लॉक आहे. त्या कालावधीतील व्यवहार करता येणार नाहीत.",
+    "dateLockedError": "दिनांक लॉकमुळे {date} पूर्वीच्या मागील दिनांकाच्या नोंदी करता येणार नाहीत.",
+    "carryForward": "अंतिम शिल्लक हस्तांतरण",
+    "lockConfirm": "आर्थिक वर्ष {fy} लॉक केल्यास त्यातील सर्व व्यवहारांची निर्मिती/संपादन/हटविणे बंद होईल. पुढे जायचे?"
+  }
+}

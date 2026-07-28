@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AMS design tokens (§8) — Government of Maharashtra visual language.
+   Primary deep indigo #1B3A6B · accent saffron #E8842A · light theme only. */
+@layer base {
+  :root {
+    --background: 210 40% 98%; /* #F8FAFC page background */
+    --foreground: 222 47% 11%; /* #0F172A text */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 60% 26%; /* #1B3A6B deep indigo */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 217 60% 26%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 19% 35%; /* #475569 */
+    --accent: 28 81% 54%; /* #E8842A saffron — primary CTAs only */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 6 63% 46%; /* #C0392B */
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 34%; /* #1E8E5A */
+    --warning: 36 100% 39%; /* #C77700 */
+    --info: 210 62% 44%; /* #2A6FB5 */
+    --border: 214 32% 91%; /* #E2E8F0 */
+    --input: 214 32% 85%;
+    --ring: 217 60% 26%;
+    --radius: 0.5rem;
+    --sidebar: 217 56% 16%; /* #12233F */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-muted: 215 25% 65%;
+    --sidebar-active: 217 45% 24%;
+    --chart-1: 217 60% 40%;
+    --chart-2: 28 81% 54%;
+    --chart-3: 152 65% 34%;
+    --chart-4: 210 62% 44%;
+    --chart-5: 271 40% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 14px; /* base 14 for data density (§8) */
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Visible focus for keyboard-first operation (§2.1 item 3, WCAG) */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  /* Status pill colour mapping (§8) — consistent everywhere */
+  .pill {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .pill-IN_STORE { @apply bg-slate-100 text-slate-700 ring-1 ring-slate-300; }
+  .pill-ASSIGNED { @apply bg-blue-50 text-blue-800 ring-1 ring-blue-300; }
+  .pill-IN_USE { @apply bg-emerald-50 text-emerald-800 ring-1 ring-emerald-300; }
+  .pill-UNDER_MAINTENANCE { @apply bg-amber-50 text-amber-800 ring-1 ring-amber-300; }
+  .pill-IDLE { @apply bg-slate-200 text-slate-600 ring-1 ring-slate-400; }
+  .pill-IN_TRANSIT { @apply bg-purple-50 text-purple-800 ring-1 ring-purple-300; }
+  .pill-LOST { @apply bg-red-50 text-red-800 ring-1 ring-red-300; }
+  .pill-SCRAP_PROPOSED { @apply bg-orange-50 text-orange-800 ring-1 ring-orange-300; }
+  .pill-DISPOSED { @apply bg-slate-300 text-slate-800 ring-1 ring-slate-500; }
+  .pill-WRITTEN_OFF { @apply bg-slate-300 text-slate-800 ring-1 ring-slate-500; }
+
+  .pill-condition-NEW { @apply bg-emerald-50 text-emerald-800 ring-1 ring-emerald-300; }
+  .pill-condition-GOOD { @apply bg-blue-50 text-blue-800 ring-1 ring-blue-300; }
+  .pill-condition-FAIR { @apply bg-amber-50 text-amber-800 ring-1 ring-amber-300; }
+  .pill-condition-POOR { @apply bg-orange-50 text-orange-800 ring-1 ring-orange-300; }
+  .pill-condition-UNSERVICEABLE { @apply bg-red-50 text-red-800 ring-1 ring-red-300; }
+}
+
+/* Print: memos, gate passes, reports must look like official documents (§8) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-page {
+    width: 210mm;
+    padding: 15mm;
+  }
+}

@@ -1,0 +1,952 @@
+// AMS — Asset Management System for MSAMB & APMCs
+// Domain model per AMS_BUILD_SPEC §4. All tables carry audit columns and soft delete.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextIndex"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum OrgType {
+  STATE
+  DIVISION
+  DISTRICT
+  APMC
+}
+
+enum LocationType {
+  YARD
+  BUILDING
+  FLOOR
+  ROOM
+  GATE
+  PLATFORM
+  OPEN_AREA
+}
+
+enum AssetStatus {
+  IN_STORE
+  ASSIGNED
+  IN_USE
+  UNDER_MAINTENANCE
+  IDLE
+  IN_TRANSIT
+  LOST
+  SCRAP_PROPOSED
+  DISPOSED
+  WRITTEN_OFF
+}
+
+enum AssetCondition {
+  NEW
+  GOOD
+  FAIR
+  POOR
+  UNSERVICEABLE
+}
+
+enum Criticality {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum FundingSource {
+  STATE_PLAN
+  CENTRAL_SCHEME
+  APMC_OWN_FUND
+  RKVY
+  AMRUT
+  CSR
+  OTHER
+}
+
+enum DepreciationMethod {
+  SLM
+  WDV
+}
+
+enum AttachmentType {
+  INVOICE
+  WARRANTY
+  PHOTO
+  MANUAL
+  AMC
+  INSURANCE
+  DISPOSAL_ORDER
+  OTHER
+}
+
+enum AssigneeType {
+  EMPLOYEE
+  DEPARTMENT
+  LOCATION
+}
+
+enum TransferStatus {
+  REQUESTED
+  APPROVED
+  IN_TRANSIT
+  RECEIVED
+  REJECTED
+}
+
+enum MaintenanceType {
+  PREVENTIVE
+  CALIBRATION
+  INSPECTION
+}
+
+enum WorkOrderType {
+  PREVENTIVE
+  BREAKDOWN
+  CALIBRATION
+  INSPECTION
+}
+
+enum WorkOrderStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  VERIFIED
+  CANCELLED
+}
+
+enum Priority {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ChecklistResult {
+  PASS
+  FAIL
+  NA
+}
+
+enum AuditCycleStatus {
+  PLANNED
+  IN_PROGRESS
+  CLOSED
+}
+
+enum AuditResult {
+  FOUND
+  NOT_FOUND
+  MISPLACED
+  CONDITION_CHANGED
+  UNTAGGED_EXTRA
+}
+
+enum DisposalReason {
+  OBSOLETE
+  BEYOND_ECONOMIC_REPAIR
+  DAMAGED
+  LOST
+  SURPLUS
+}
+
+enum DisposalMethod {
+  AUCTION
+  E_AUCTION
+  BUYBACK
+  SCRAP_SALE
+  TRANSFER
+  WRITE_OFF
+}
+
+enum DisposalStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  COMPLETED
+}
+
+enum ApprovalAction {
+  PENDING
+  APPROVED
+  REJECTED
+  RETURNED
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  SMS
+}
+
+enum ProcurementStatus {
+  DRAFT
+  AVAILABILITY_CHECKED
+  JUSTIFIED
+  CONVERTED_TO_TRANSFER
+  APPROVED
+  CANCELLED
+}
+
+// ─────────────────────── Organisation & people ───────────────────────
+
+model Organisation {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  type     OrgType
+  code     String  @unique // e.g. MSAMB, PUN-DIV, PUN-GLT
+  name     String
+  nameMr   String
+  district String?
+  address  String? @db.Text
+  parentId String?
+  parent   Organisation?  @relation("OrgTree", fields: [parentId], references: [id])
+  children Organisation[] @relation("OrgTree")
+
+  locations    LocationNode[]
+  employees    Employee[]
+  assets       Asset[]
+  auditCycles  AuditCycle[]
+
+  @@index([parentId])
+  @@index([type])
+}
+
+model LocationNode {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id])
+  parentId       String?
+  parent         LocationNode?  @relation("LocationTree", fields: [parentId], references: [id])
+  children       LocationNode[] @relation("LocationTree")
+  type           LocationType
+  name           String
+  nameMr         String
+  latitude       Decimal? @db.Decimal(10, 7)
+  longitude      Decimal? @db.Decimal(10, 7)
+
+  assets Asset[]
+
+  @@index([organisationId])
+  @@index([parentId])
+}
+
+model Department {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  code   String @unique
+  name   String
+  nameMr String
+
+  employees Employee[]
+  assets    Asset[]
+}
+
+model Employee {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  empCode        String  @unique
+  name           String
+  nameMr         String
+  designation    String
+  designationMr  String?
+  departmentId   String?
+  department     Department? @relation(fields: [departmentId], references: [id])
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id])
+  mobile         String?
+  email          String?
+  isActive       Boolean @default(true)
+
+  user        User?
+  assignments Assignment[]
+
+  @@index([organisationId])
+  @@index([departmentId])
+}
+
+model Role {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  code   String @unique // SUPER_ADMIN, STATE_OFFICER, DIVISION_OFFICER, APMC_SECRETARY, ASSET_MANAGER, DEPT_HEAD, TECHNICIAN, AUDITOR, EMPLOYEE, VENDOR
+  name   String
+  nameMr String
+
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id   String @id @default(uuid())
+  code String @unique // e.g. asset.create, disposal.approve.l2
+  name String
+
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  username     String  @unique
+  passwordHash String
+  employeeId   String? @unique
+  employee     Employee? @relation(fields: [employeeId], references: [id])
+  roleId       String
+  role         Role @relation(fields: [roleId], references: [id])
+  lastLogin    DateTime?
+  mfaEnabled   Boolean @default(false)
+  mfaSecret    String?
+  locale       String  @default("en") // en | mr
+  workDate     DateTime? // session effective transaction date (§5.12)
+  pinnedTiles  Json?     // launcher pinned tile ids
+  recentTiles  Json?     // launcher recently-used tile ids
+
+  notifications Notification[]
+}
+
+model Vendor {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  code               String  @unique
+  name               String
+  gstin              String?
+  pan                String?
+  contactPerson      String?
+  mobile             String?
+  email              String?
+  address            String? @db.Text
+  category           String? // e.g. Electrical, Civil, IT, Weighing systems
+  rating             Decimal? @db.Decimal(3, 1)
+  isBlacklisted      Boolean @default(false)
+  empanelmentExpiry  DateTime?
+
+  assets     Asset[]
+  workOrders WorkOrder[]
+}
+
+// ─────────────────────────── Asset core ───────────────────────────
+
+model AssetCategory {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  code                      String  @unique // e.g. WBR
+  name                      String
+  nameMr                    String
+  parentId                  String?
+  parent                    AssetCategory?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children                  AssetCategory[] @relation("CategoryTree")
+  defaultUsefulLifeYears    Int?
+  defaultDepreciationMethod DepreciationMethod?
+  requiresCalibration       Boolean @default(false)
+
+  assets    Asset[]
+  schedules MaintenanceSchedule[]
+
+  @@index([parentId])
+}
+
+model Asset {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  assetCode      String @unique // MH/<APMC>/<CAT>/<YYYY>/<0000N>
+  shortId        String @unique // QR short URL id
+  name           String
+  nameMr         String
+  categoryId     String
+  category       AssetCategory @relation(fields: [categoryId], references: [id])
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id])
+  locationId     String?
+  location       LocationNode? @relation(fields: [locationId], references: [id])
+  departmentId   String?
+  department     Department? @relation(fields: [departmentId], references: [id])
+
+  status      AssetStatus    @default(IN_STORE)
+  condition   AssetCondition @default(GOOD)
+  criticality Criticality    @default(MEDIUM)
+
+  serialNo     String?
+  model        String?
+  manufacturer String?
+
+  purchaseDate     DateTime?
+  purchaseOrderNo  String?
+  invoiceNo        String?
+  purchaseCost     Decimal? @db.Decimal(14, 2)
+  gstAmount        Decimal? @db.Decimal(14, 2)
+  capitalisedValue Decimal? @db.Decimal(14, 2)
+  vendorId         String?
+  vendor           Vendor? @relation(fields: [vendorId], references: [id])
+  fundingSource    FundingSource @default(APMC_OWN_FUND)
+
+  warrantyStart DateTime?
+  warrantyEnd   DateTime?
+  amcStart      DateTime?
+  amcEnd        DateTime?
+
+  usefulLifeYears    Int?
+  salvageValue       Decimal? @db.Decimal(14, 2)
+  depreciationMethod DepreciationMethod @default(SLM)
+  currentBookValue   Decimal? @db.Decimal(14, 2)
+
+  insurancePolicyNo String?
+  insuranceExpiry   DateTime?
+
+  parentAssetId String?
+  parentAsset   Asset?  @relation("AssetComponents", fields: [parentAssetId], references: [id])
+  components    Asset[] @relation("AssetComponents")
+
+  qrPayload    String?
+  barcodeValue String?
+  photoUrl     String?
+  latitude     Decimal? @db.Decimal(10, 7)
+  longitude    Decimal? @db.Decimal(10, 7)
+
+  lastAuditedAt  DateTime?
+  lastMovementAt DateTime?
+
+  customFields Json?
+
+  attachments     AssetAttachment[]
+  statusHistory   AssetStatusHistory[]
+  assignments     Assignment[]
+  transfers       Transfer[]
+  schedules       MaintenanceSchedule[]
+  workOrders      WorkOrder[]
+  auditLines      AuditLine[]
+  disposalItems   DisposalItem[]
+  depreciationEntries DepreciationEntry[]
+
+  @@index([organisationId, status])
+  @@index([categoryId])
+  @@index([locationId])
+  @@index([lastMovementAt])
+  @@fulltext([name, serialNo, model])
+}
+
+model AssetAttachment {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  assetId  String
+  asset    Asset @relation(fields: [assetId], references: [id])
+  type     AttachmentType
+  fileName String
+  fileUrl  String
+  mimeType String?
+  sizeKb   Int?
+
+  @@index([assetId])
+}
+
+model AssetStatusHistory {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  assetId    String
+  asset      Asset @relation(fields: [assetId], references: [id])
+  fromStatus AssetStatus?
+  toStatus   AssetStatus
+  reason     String? @db.Text
+  actorId    String?
+
+  @@index([assetId])
+}
+
+// ───────────────────────────── Movement ─────────────────────────────
+
+model Assignment {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  assetId         String
+  asset           Asset @relation(fields: [assetId], references: [id])
+  assigneeType    AssigneeType
+  employeeId      String?
+  employee        Employee? @relation(fields: [employeeId], references: [id])
+  departmentId    String?
+  locationNodeId  String?
+  issuedAt        DateTime
+  dueAt           DateTime?
+  returnedAt      DateTime?
+  issueCondition  AssetCondition @default(GOOD)
+  returnCondition AssetCondition?
+  acknowledgement String? @db.Text // OTP ref or signature blob url
+  remarks         String? @db.Text
+  memoNo          String? @unique
+
+  @@index([assetId, returnedAt])
+  @@index([employeeId])
+}
+
+model Transfer {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  transferNo     String @unique
+  assetId        String
+  asset          Asset @relation(fields: [assetId], references: [id])
+  fromOrgId      String
+  toOrgId        String
+  fromLocationId String?
+  toLocationId   String?
+  requestedById  String?
+  approvedById   String?
+  dispatchedAt   DateTime?
+  receivedAt     DateTime?
+  dispatchCondition AssetCondition?
+  receivedCondition AssetCondition?
+  discrepancyNote   String? @db.Text
+  status         TransferStatus @default(REQUESTED)
+  reason         String? @db.Text
+
+  gatePass GatePass?
+
+  @@index([assetId])
+  @@index([status])
+  @@index([fromOrgId])
+  @@index([toOrgId])
+}
+
+model GatePass {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  gatePassNo String @unique
+  transferId String @unique
+  transfer   Transfer @relation(fields: [transferId], references: [id])
+  issuedById String?
+  validUntil DateTime?
+  qrPayload  String?
+}
+
+// ─────────────────────────── Maintenance ───────────────────────────
+
+model MaintenanceSchedule {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  name           String
+  type           MaintenanceType
+  assetId        String?
+  asset          Asset? @relation(fields: [assetId], references: [id])
+  categoryId     String?
+  category       AssetCategory? @relation(fields: [categoryId], references: [id])
+  frequencyDays  Int // interval in days
+  leadTimeDays   Int @default(7) // generate WO this many days before due
+  nextDueDate    DateTime
+  checklistTemplate Json? // [{item: string, itemMr: string}]
+  isActive       Boolean @default(true)
+
+  workOrders WorkOrder[]
+
+  @@index([nextDueDate])
+  @@index([assetId])
+}
+
+model WorkOrder {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  woNumber      String @unique
+  assetId       String
+  asset         Asset @relation(fields: [assetId], references: [id])
+  scheduleId    String?
+  schedule      MaintenanceSchedule? @relation(fields: [scheduleId], references: [id])
+  type          WorkOrderType
+  priority      Priority @default(MEDIUM)
+  reportedById  String?
+  reportedAt    DateTime @default(now())
+  description   String  @db.Text
+  assignedToEmployeeId String?
+  vendorId      String?
+  vendor        Vendor? @relation(fields: [vendorId], references: [id])
+  scheduledDate DateTime?
+  slaDueAt      DateTime?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  downtimeHours Decimal? @db.Decimal(8, 2)
+  labourCost    Decimal? @db.Decimal(12, 2)
+  partsCost     Decimal? @db.Decimal(12, 2)
+  totalCost     Decimal? @db.Decimal(12, 2)
+  chargeableToVendor Boolean @default(false) // under warranty/AMC (§5.4)
+  status        WorkOrderStatus @default(OPEN)
+  rootCause     String? @db.Text
+  resolution    String? @db.Text
+  photoUrl      String?
+
+  checklistItems WorkOrderChecklistItem[]
+  partsConsumed  SparePartConsumption[]
+
+  @@index([status, scheduledDate])
+  @@index([assetId])
+}
+
+model WorkOrderChecklistItem {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  workOrderId String
+  workOrder   WorkOrder @relation(fields: [workOrderId], references: [id])
+  itemText    String
+  itemTextMr  String?
+  result      ChecklistResult?
+  remark      String? @db.Text
+  photoUrl    String?
+
+  @@index([workOrderId])
+}
+
+model SparePart {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  code     String @unique
+  name     String
+  nameMr   String?
+  unit     String @default("NOS")
+  unitCost Decimal? @db.Decimal(12, 2)
+  stockQty Decimal @default(0) @db.Decimal(12, 2)
+
+  consumptions SparePartConsumption[]
+}
+
+model SparePartConsumption {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  workOrderId String
+  workOrder   WorkOrder @relation(fields: [workOrderId], references: [id])
+  sparePartId String
+  sparePart   SparePart @relation(fields: [sparePartId], references: [id])
+  quantity    Decimal @db.Decimal(12, 2)
+  cost        Decimal? @db.Decimal(12, 2)
+
+  @@index([workOrderId])
+}
+
+// ──────────────────── Physical audit / verification ────────────────────
+
+model AuditCycle {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  name           String
+  organisationId String
+  organisation   Organisation @relation(fields: [organisationId], references: [id])
+  scopeLocationId String?
+  scopeCategoryId String?
+  startDate      DateTime
+  endDate        DateTime
+  status         AuditCycleStatus @default(PLANNED)
+  closedById     String?
+  closedAt       DateTime?
+  reportUrl      String?
+
+  lines AuditLine[]
+
+  @@index([organisationId, status])
+}
+
+model AuditLine {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  auditCycleId     String
+  auditCycle       AuditCycle @relation(fields: [auditCycleId], references: [id])
+  assetId          String
+  asset            Asset @relation(fields: [assetId], references: [id])
+  expectedLocationId String?
+  scannedLocationId  String?
+  scannedById      String?
+  scannedAt        DateTime?
+  result           AuditResult?
+  remark           String? @db.Text
+  photoUrl         String?
+
+  @@unique([auditCycleId, assetId])
+  @@index([auditCycleId, result])
+}
+
+// ───────────────────────────── Disposal ─────────────────────────────
+
+model DisposalRequest {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  requestNo     String @unique
+  organisationId String
+  proposedById  String?
+  reason        DisposalReason
+  technicalCommitteeRemark String? @db.Text
+  reservePrice  Decimal? @db.Decimal(14, 2)
+  method        DisposalMethod
+  status        DisposalStatus @default(DRAFT)
+  currentApprovalStep Int @default(0)
+
+  items       DisposalItem[]
+  approvals   DisposalApproval[]
+  realisation DisposalRealisation?
+
+  @@index([organisationId, status])
+}
+
+model DisposalItem {
+  id String @id @default(uuid())
+
+  disposalRequestId String
+  disposalRequest   DisposalRequest @relation(fields: [disposalRequestId], references: [id])
+  assetId           String
+  asset             Asset @relation(fields: [assetId], references: [id])
+  bookValueAtProposal Decimal? @db.Decimal(14, 2)
+
+  @@unique([disposalRequestId, assetId])
+}
+
+model DisposalApproval {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  disposalRequestId String
+  disposalRequest   DisposalRequest @relation(fields: [disposalRequestId], references: [id])
+  stepNo            Int
+  approverRole      String // role code
+  approverId        String?
+  action            ApprovalAction @default(PENDING)
+  remark            String? @db.Text
+  actedAt           DateTime?
+
+  @@unique([disposalRequestId, stepNo])
+}
+
+model DisposalRealisation {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  disposalRequestId String @unique
+  disposalRequest   DisposalRequest @relation(fields: [disposalRequestId], references: [id])
+  saleDate          DateTime
+  buyerName         String
+  buyerGstin        String?
+  realisedAmount    Decimal @db.Decimal(14, 2)
+  receiptNo         String?
+  receiptUrl        String?
+}
+
+// ──────────────────── Procurement guard (§5.7) ────────────────────
+
+model ProcurementIntent {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdById String?
+  updatedById String?
+  deletedAt DateTime?
+
+  intentNo       String @unique
+  organisationId String
+  requestedItem  String
+  categoryId     String?
+  quantity       Int @default(1)
+  estimatedUnitCost Decimal? @db.Decimal(14, 2)
+  justification  String? @db.Text
+  status         ProcurementStatus @default(DRAFT)
+  matchedIdleAssetIds Json? // asset ids surfaced by availability check
+  suppressedPurchaseValue Decimal? @db.Decimal(14, 2) // feeds ROI dashboard
+  outcomeNote    String? @db.Text
+
+  @@index([organisationId, status])
+}
+
+// ─────────────────── Depreciation & period control ───────────────────
+
+model FinancialYear {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  code       String @unique // e.g. 2025-26
+  startDate  DateTime
+  endDate    DateTime
+  isActive   Boolean @default(false)
+  isLocked   Boolean @default(false)
+  lockedById String?
+  lockedAt   DateTime?
+  dateLockBefore DateTime? // bar back-dated entry before this date within the open FY
+}
+
+model DepreciationEntry {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  assetId       String
+  asset         Asset @relation(fields: [assetId], references: [id])
+  financialYear String // FY code
+  periodMonth   DateTime // first day of month
+  openingValue  Decimal @db.Decimal(14, 2)
+  depreciation  Decimal @db.Decimal(14, 2)
+  closingValue  Decimal @db.Decimal(14, 2)
+  method        DepreciationMethod
+  isLocked      Boolean @default(false)
+
+  @@unique([assetId, periodMonth])
+  @@index([financialYear])
+}
+
+// ───────────────────────────── System ─────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  timestamp DateTime @default(now())
+
+  actorId    String?
+  actorName  String?
+  action     String // CREATE | UPDATE | DELETE | LOGIN | APPROVE | LOCK | UNLOCK | EXPORT | IMPORT
+  entityType String
+  entityId   String
+  beforeJson Json?
+  afterJson  Json?
+  ip         String?
+  userAgent  String? @db.Text
+  severity   String @default("INFO") // INFO | WARNING | HIGH
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([timestamp])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  userId     String
+  user       User @relation(fields: [userId], references: [id])
+  type       String
+  title      String
+  titleMr    String?
+  body       String? @db.Text
+  bodyMr     String? @db.Text
+  entityType String?
+  entityId   String?
+  readAt     DateTime?
+  channel    NotificationChannel @default(IN_APP)
+
+  @@index([userId, readAt])
+}
+
+model Setting {
+  id        String   @id @default(uuid())
+  updatedAt DateTime @updatedAt
+
+  organisationId String? // null = global
+  key            String
+  value          String @db.Text
+
+  @@unique([organisationId, key])
+}
+
+model NumberSeries {
+  id String @id @default(uuid())
+
+  seriesKey      String // ASSET | WO | GATEPASS | TRANSFER | DISPOSAL | INTENT | MEMO
+  organisationId String @default("GLOBAL")
+  prefix         String
+  nextNumber     Int    @default(1)
+  padding        Int    @default(5)
+
+  @@unique([seriesKey, organisationId])
+}

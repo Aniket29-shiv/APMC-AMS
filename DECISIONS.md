@@ -55,6 +55,22 @@ The requester cannot see another APMC's location tree (tenant scoping), and phys
 receiving store decides placement. So the request captures the target APMC; the receiving
 user selects the location during the receive action.
 
+## D12 — Phase 4 skipped by client decision; Phases 5–6 built, stopping after Phase 6
+Client direction (28 Jul 2026): maintenance-module mutations are not required for this
+engagement. The maintenance data model, seeded history, auto-raised breakdown WOs (from
+returns), the maintenance register and all maintenance analytics remain in place, so
+Phase 4 can be added later without schema changes.
+
+## D13 — FAR deletions approximated by realisation sale date
+An asset leaves the register in the FY of its disposal *realisation* (the only dated
+disposal event stored). Assets marked DISPOSED without a realisation are treated as
+pre-period deletions. Auditors get consistent opening/closing continuity either way.
+
+## D14 — Audit close is the approval for misplaced-location updates
+§5.5 wants location auto-update "with approval". The closer must hold `audit.close`
+(Secretary/Auditor) and confirms a dialog stating locations will be updated — that
+confirmation is the recorded approval (a HIGH/WARNING audit row captures it).
+
 ## D9 — Roles list
 Spec §7 names a "Department Head" but §5.11 references `DEPT_ADMIN`/`APMC_ADMIN` role
 codes. Canonical codes implemented: SUPER_ADMIN, STATE_OFFICER, DIVISION_OFFICER,

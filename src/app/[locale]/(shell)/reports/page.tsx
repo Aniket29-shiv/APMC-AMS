@@ -6,7 +6,11 @@ import { TILES } from "@/lib/navigation";
 
 export const dynamic = "force-dynamic";
 
-const BUILT = new Set(["idleAssets", "warrantyExpiry", "auditRecon", "scrapRevenue"]);
+const BUILT = new Set([
+  "assetRegisterReport", "far", "idleAssets", "maintenanceCost", "pmCompliance",
+  "warrantyExpiry", "auditRecon", "breakdownMtbf", "scrapRevenue",
+  "procurementAvoidance", "vendorScorecard", "benefitRealisation",
+]);
 
 export default async function ReportsIndexPage({
   params: { locale },

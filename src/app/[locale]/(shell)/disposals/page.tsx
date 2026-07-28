@@ -87,7 +87,17 @@ export default async function DisposalsPage({
 
   return (
     <div className="space-y-3 py-4">
-      <h1 className="text-lg font-semibold">{t("registers.disposals.title")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{t("registers.disposals.title")}</h1>
+        {user.permissions.includes("disposal.create") && (
+          <Link
+            href={"/disposals/new" as any}
+            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+          >
+            {t("disposal.newTitle")}
+          </Link>
+        )}
+      </div>
 
       <div className="flex items-center gap-2">
         <Link href={"/disposals" as any} className={chip(!statusFilter)}>
@@ -128,7 +138,11 @@ export default async function DisposalsPage({
             <tbody>
               {rows.map((d) => (
                 <tr key={d.id} className="border-b last:border-0">
-                  <td className={`${td} font-mono text-xs`}>{d.requestNo}</td>
+                  <td className={`${td} font-mono text-xs`}>
+                    <Link href={`/disposals/${d.id}` as any} className="font-medium text-primary hover:underline">
+                      {d.requestNo}
+                    </Link>
+                  </td>
                   <td className={td}>{orgName(d.organisationId)}</td>
                   <td className={`${td} tabular-nums`}>{d._count.items}</td>
                   <td className={td}>{t(`registers.disposals.reason.${d.reason}`)}</td>

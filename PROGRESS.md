@@ -64,6 +64,43 @@ Status after each phase. Legend: ✅ works against real MySQL data · 🟡 stubb
 - 🟡 OTP/signature acknowledgement capture is a text field for now (SMS provider stub is Phase 7 —
   see DECISIONS D10)
 
+## Phase 5 — Audit & Disposal ✅ (verified end-to-end)
+- ✅ **Audit cycles**: create scoped to APMC + optional location/category (expected lines
+  pre-created), live progress, exceptions table, close action
+- ✅ **Scan** (mobile-first): camera QR scanning (html5-qrcode) + manual code entry,
+  scanned-location capture → automatic FOUND / MISPLACED / CONDITION_CHANGED / UNTAGGED_EXTRA
+  classification (verified live), duplicate-scan guard
+- ✅ **Offline-first queue**: scans persist in IndexedDB with an online/offline banner and
+  auto-sync on reconnect; client timestamps preserved for queued scans
+- ✅ **Close & reconcile**: unscanned → NOT_FOUND, misplaced assets relocated on close,
+  printable bilingual reconciliation report with signature blocks
+- ✅ **Disposal workflow**: multi-asset entry, slab-based approval chain (3 levels; Board 4th
+  above ₹5,00,000), step-wise approve/reject with `disposal.approve.lN` permissions
+  (full 3-step chain + realisation verified live: DR/PUN-GLT/2026/003 → COMPLETED),
+  rejection returns assets to store, realisation capture marks assets DISPOSED (history retained)
+- ✅ **Approvals Inbox**: disposals pending at *your* level + transfer requests in your scope
+- 🟡 Reconciliation "signed PDF" is the print-stylesheet document (DECISIONS D4)
+
+## Phase 6 — Intelligence ✅
+- ✅ **Procurement Guard (interactive)**: item/category/qty/cost intent → mandatory state-wide
+  idle-asset check → the 3 seeded idle DG sets surface with idle days and APMC → one-click
+  "transfer instead" (creates the transfer request + logs suppressed value, verified live:
+  ₹9.5L logged, TR/AMR-APM/2026/0001) or justification path
+- ✅ **Depreciation engine**: on-demand run recomputes every book value (4,002 assets) and
+  writes active-FY DepreciationEntry rows (3,810)
+- ✅ **Fixed Asset Register**: per-root-category opening/additions/deletions/closing gross,
+  opening/year/closing depreciation, net block; FY + APMC filters; **Excel export** in the
+  auditor format
+- ✅ **Benefit Realisation dashboard**: the five outcome metrics from RailTel's letter, each
+  measured live (avoided purchases, PM compliance + breakdown cost, audit not-found count/value,
+  scrap revenue, past-useful-life capital), with letter targets and the cumulative benefit
+  banner vs the ₹8–14 crore investment
+- ✅ **Report suite (12 of 13)**: asset register (ledger+export) · FAR · idle assets ·
+  maintenance cost analysis · PM compliance · breakdown & MTBF/MTTR · warranty/AMC expiry ·
+  audit reconciliation · scrap revenue · procurement avoidance · vendor scorecard ·
+  benefit realisation. (#3 assets-by-location is served by the ledger's filters + export.)
+- 🟡 Scheduled report e-mails & PDF renders of every report: Phase 7 (not in scope per client)
+
 ## Registers (read-only ledger views over live data) ✅
 - ✅ Issue/Return register (All/Active tabs, overdue pills), Movement/Transfer register,
   Work Orders (+ summary strip: open WOs, overdue PM, overdue calibration; `?filter=overdue|calibration`
@@ -94,8 +131,9 @@ Status after each phase. Legend: ✅ works against real MySQL data · 🟡 stubb
 - Public QR page resolves by shortId
 - `npm run build` clean (59 pages) · 14/14 unit tests green
 
-## Not started ⬜
-- Phase 4 Maintenance mutations (WO lifecycle, breakdown report, checklists, SLA timers)
-- Phase 5 Audit mobile scan + offline queue; disposal approval workflow UI; attachments upload
-- Phase 6 remainder: 9 reports, FAR export, Procurement Guard interactive check, depreciation job, audit pack export
-- Phase 7 PWA, notifications engine, workers (node-cron), Playwright E2E over §12, Azure deployment
+## Not started ⬜ (out of scope per client decision: Phase 4 skipped, stop after Phase 6)
+- Phase 4 Maintenance mutations (WO lifecycle UI, breakdown entry, checklists, SLA timers) —
+  data model, register views, auto-raised breakdown WOs and all maintenance reports exist
+- Phase 7: PWA install/offline shell, notification rules engine + escalations, node-cron
+  workers (nightly PM generation, scheduled emails), attachments upload, Playwright E2E over
+  the §12 script, 100k performance pass, Azure deployment + DEMO seeding, audit pack export

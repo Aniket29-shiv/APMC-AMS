@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getSessionUser, getVisibleOrgIds } from "@/lib/auth/tenant";
 import { db } from "@/lib/db";
 import { formatDateIN } from "@/lib/format";
+import { Link } from "@/i18n/routing";
 import { RegisterPager } from "@/components/registers/pager";
 import type { Prisma } from "@prisma/client";
 
@@ -76,7 +77,27 @@ export default async function AuditsPage({
 
   return (
     <div className="space-y-3 py-4">
-      <h1 className="text-lg font-semibold">{t("registers.audits.title")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{t("registers.audits.title")}</h1>
+        <div className="flex items-center gap-2">
+          {user.permissions.includes("audit.execute") && (
+            <>
+              <Link
+                href={"/audits/scan" as any}
+                className="rounded-md border px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary/5"
+              >
+                {t("verification.scanTitle")}
+              </Link>
+              <Link
+                href={"/audits/new" as any}
+                className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+              >
+                {t("verification.newCycle")}
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
 
       <div className="overflow-x-auto rounded-md border bg-card">
         {cycles.length === 0 ? (
@@ -99,7 +120,11 @@ export default async function AuditsPage({
                 const pct = totalLines > 0 ? Math.round((scannedLines / totalLines) * 100) : 0;
                 return (
                   <tr key={c.id} className="border-b last:border-0">
-                    <td className={`${td} font-medium`}>{c.name}</td>
+                    <td className={`${td} font-medium`}>
+                      <Link href={`/audits/${c.id}` as any} className="text-primary hover:underline">
+                        {c.name}
+                      </Link>
+                    </td>
                     <td className={td}>
                       {locale === "mr" ? c.organisation.nameMr : c.organisation.name}
                     </td>

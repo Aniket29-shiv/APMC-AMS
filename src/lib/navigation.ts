@@ -48,7 +48,8 @@ export const TILES: Tile[] = [
   { id: "disposalEntry", href: "/disposals/new", icon: Trash2, tab: "transactions", permission: "disposal.create" },
   { id: "disposalRegister", href: "/disposals", icon: FileX, tab: "transactions", permission: "disposal.view" },
   // Reports
-  { id: "assetRegisterReport", href: "/reports/asset-register", icon: BookOpen, tab: "reports", permission: "report.view" },
+  { id: "assetRegisterReport", href: "/assets", icon: BookOpen, tab: "reports", permission: "report.view" },
+  { id: "breakdownMtbf", href: "/reports/breakdown-mtbf", icon: AlertTriangle, tab: "reports", permission: "report.view" },
   { id: "far", href: "/reports/far", icon: Landmark, tab: "reports", permission: "report.view" },
   { id: "idleAssets", href: "/reports/idle-assets", icon: Clock, tab: "reports", permission: "report.view" },
   { id: "maintenanceCost", href: "/reports/maintenance-cost", icon: TrendingUp, tab: "reports", permission: "report.view" },

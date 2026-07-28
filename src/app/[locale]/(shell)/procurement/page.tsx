@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getSessionUser, getVisibleOrgIds } from "@/lib/auth/tenant";
 import { db } from "@/lib/db";
 import { formatINR, formatNumberIN } from "@/lib/format";
+import { Link } from "@/i18n/routing";
 import { RegisterPager } from "@/components/registers/pager";
 import type { Prisma } from "@prisma/client";
 
@@ -65,7 +66,17 @@ export default async function ProcurementPage({
 
   return (
     <div className="space-y-3 py-4">
-      <h1 className="text-lg font-semibold">{t("registers.procurement.title")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{t("registers.procurement.title")}</h1>
+        {user.permissions.includes("procurement.create") && (
+          <Link
+            href={"/procurement/new" as any}
+            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+          >
+            {t("guard.title")}
+          </Link>
+        )}
+      </div>
 
       <div className="rounded-md border bg-card px-4 py-3">
         <div className="text-[11px] uppercase tracking-wide text-muted-foreground">

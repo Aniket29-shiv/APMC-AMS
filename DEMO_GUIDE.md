@@ -12,16 +12,31 @@ entry, same year-lock discipline."*
 |---|---|---|---|
 | 1 | State dashboard, 4,000+ assets, ₹ value, needs-attention | ✅ | login `state.officer` → Dashboard |
 | 2 | Search a weighbridge by serial, full lifecycle on one screen | ✅ | top-bar search → asset detail (tabs: overview/maintenance/depreciation/audit trail) |
-| 3 | Overdue PM + calibration, create WO, SLA timer | 🟡 Maintenance register shows the 12 overdue PM + 2 calibration live (`Maintenance → Overdue` chips); WO creation Phase 4 |
+| 3 | Overdue PM + calibration, create WO, SLA timer | 🟡 Maintenance register + PM Compliance report show the 12 overdue PM + 2 calibration live; WO creation UI is Phase 4 (skipped per client) |
 | 4 | Idle assets — 3 DG sets 200+ days idle | ✅ Reports → Idle Asset Report (the 3 DG sets top the 180+ list) |
-| 5 | Procurement Guard blocks DG purchase, ₹9.5 L avoided | 🟡 Procurement register shows the pending Latur DG intent with the 3 matched idle units and the ₹9.5 L avoided headline; interactive block-on-indent Phase 6 |
-| 6 | Audit-trail tab + one-click audit pack | 🟡 audit-trail tab ✅; pack export Phase 6 |
-| 7 | Mobile offline audit scan | ⬜ Phase 5 (Nashik cycle already in progress at 40% for the demo) |
-| 8 | Approve disposal, scrap revenue + receipt | 🟡 Disposal register + Scrap Revenue report show the chain, ₹10 L realised, buyers & receipts; approval action Phase 5 |
-| 9 | Benefit Realisation dashboard | 🟡 Realised-Benefit tile ✅ (₹19.5 L: avoided + scrap); full 5-metric report Phase 6 |
+| 5 | Procurement Guard blocks DG purchase, ₹9.5 L avoided | ✅ Procurement → Purchase Availability Check: enter a DG Set indent → the 3 idle units surface → "Request transfer instead" logs ₹9.5 L avoided (verified live) |
+| 6 | Audit-trail tab + one-click audit pack | 🟡 audit-trail tab ✅; consolidated pack export Phase 7 |
+| 7 | Mobile offline audit scan | ✅ Verification → Audit Scan: camera or manual entry, airplane-mode scans queue in IndexedDB and auto-sync (Nashik cycle in progress at ~40%) |
+| 8 | Approve disposal, scrap revenue + receipt | ✅ Approvals Inbox (as `secretary.pune`) → open a pending DR → approve through the chain → record realisation; Scrap Revenue report shows ₹10 L+ with buyers & receipts |
+| 9 | Benefit Realisation dashboard | ✅ Reports → Benefit Realisation: all five letter metrics measured live + cumulative benefit vs ₹8–14 Cr investment |
 | 10 | **Switch to मराठी live** | ✅ top-bar toggle — every screen, both catalogues complete |
 
-**Phase 3 movement demo (new):**
+**Phase 5–6 demo (new):**
+- **Audit cycle**: as `manager.pune` → Verification → New Audit Cycle (scope it to a category) →
+  Audit Scan → scan/type asset codes; toggle airplane mode to show the offline queue syncing;
+  as `secretary.pune` close the cycle → print the bilingual Reconciliation Report.
+- **Disposal approval chain**: as `manager.pune` → Disposal Entry (add assets) → approve L1 →
+  `secretary.pune` approves L2 (via Approvals Inbox) → `division.pune` approves L3 →
+  record realisation → assets marked Disposed, revenue lands in the Scrap Revenue report.
+- **Procurement Guard**: as `secretary.pune` → Purchase Availability Check → "DG Set 125 kVA",
+  category DG Set, est ₹9,50,000 → the 3 idle DG sets appear with idle days → Request transfer
+  instead → avoided ₹9.5 L on the dashboard tile and Procurement Avoidance report.
+- **FAR**: Reports → Fixed Asset Register → switch FY / APMC → Export Excel;
+  "Recompute book values" (as `admin`) runs the depreciation engine over all assets.
+- **Close on ROI**: Reports → Benefit Realisation — the five letter metrics, measured, in
+  either language.
+
+**Phase 3 movement demo:**
 - **Issue → memo**: as `manager.pune` → Menu → Issue Entry → search any in-store asset →
   issue to an employee → the printable bilingual Issue Memo opens; print it.
 - **Return with auto-WO**: Issue/Return register → Active → Return → set condition POOR →

@@ -26,6 +26,17 @@ export async function GET(req: NextRequest) {
         orgs.map((o) => ({ id: o.id, label: o.name, labelMr: o.nameMr, code: o.code }))
       );
     }
+    case "organisations-all": {
+      // All APMCs regardless of scope — used to pick a transfer destination
+      const orgs = await db.organisation.findMany({
+        where: { deletedAt: null, type: "APMC" },
+        orderBy: { name: "asc" },
+        select: { id: true, name: true, nameMr: true, code: true },
+      });
+      return NextResponse.json(
+        orgs.map((o) => ({ id: o.id, label: o.name, labelMr: o.nameMr, code: o.code }))
+      );
+    }
     case "categories": {
       const cats = await db.assetCategory.findMany({
         where: { deletedAt: null },

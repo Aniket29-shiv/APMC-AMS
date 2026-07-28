@@ -21,6 +21,20 @@ entry, same year-lock discipline."*
 | 9 | Benefit Realisation dashboard | 🟡 Realised-Benefit tile ✅ (₹19.5 L: avoided + scrap); full 5-metric report Phase 6 |
 | 10 | **Switch to मराठी live** | ✅ top-bar toggle — every screen, both catalogues complete |
 
+**Phase 3 movement demo (new):**
+- **Issue → memo**: as `manager.pune` → Menu → Issue Entry → search any in-store asset →
+  issue to an employee → the printable bilingual Issue Memo opens; print it.
+- **Return with auto-WO**: Issue/Return register → Active → Return → set condition POOR →
+  a breakdown work order is raised automatically and the asset parks Under Maintenance
+  (chargeable-to-vendor if still under warranty/AMC).
+- **Inter-APMC transfer**: as `manager.nashik` request a transfer to Pune → approve as
+  `state.officer` → dispatch as `manager.nashik` (gate pass generated; print it, scan the QR —
+  the public verify page shows VALID) → receive as `manager.pune`; receiving in a different
+  condition demands a discrepancy note; the asset now belongs to Pune.
+- **Custodian self-service**: `custodian.pune` → My Assets.
+- **Handover clearance**: Menu → Handover Clearance → pick an employee → all held assets must
+  be returned before the clearance banner turns green.
+
 Also demonstrable today:
 - **Keyboard-only asset entry** (`manager.pune`): Menu → New Asset Entry — Tab/Enter through
   the dense form, Ctrl+S to save. (Phase 2b acceptance)

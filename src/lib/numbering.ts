@@ -30,6 +30,25 @@ export async function nextNumber(
   return { number, formatted };
 }
 
+/**
+ * Takes numbers from a series until one passes the `available` check.
+ * Needed where seeded documents already occupy low sequence numbers
+ * (memo/work-order series) — the series self-heals past them.
+ */
+export async function nextAvailableNumber(
+  seriesKey: string,
+  opts: { organisationId?: string; padding?: number },
+  buildFull: (formatted: string) => string,
+  available: (full: string) => Promise<boolean>
+): Promise<string> {
+  for (let i = 0; i < 500; i++) {
+    const { formatted } = await nextNumber(seriesKey, opts);
+    const full = buildFull(formatted);
+    if (await available(full)) return full;
+  }
+  throw new Error(`Number series exhausted retries: ${seriesKey}`);
+}
+
 /** Asset code per §5.1: MH/<APMC-CODE>/<CAT-CODE>/<YYYY>/<0000N> */
 export async function nextAssetCode(
   apmcCode: string,

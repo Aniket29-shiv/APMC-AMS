@@ -44,6 +44,17 @@ Spec §15: "If something is not built, it is not on screen."
 MySQL unique indexes treat NULLs as distinct, which breaks upsert-by-composite-key.
 A sentinel value keeps `(seriesKey, organisationId)` truly unique.
 
+## D10 — Acknowledgement is a free-text field in Phase 3
+§5.2 asks for OTP-to-mobile or a drawn signature. The SMS provider interface is a Phase 7
+item (§6 stubs it), and a fake on-screen OTP would defeat its purpose in front of a client.
+Until the provider lands, the memo records a typed acknowledgement reference; the printed
+memo carries physical signature blocks, which is how APMCs acknowledge custody today.
+
+## D11 — Transfer destination picks the APMC only; put-away location is set at receipt
+The requester cannot see another APMC's location tree (tenant scoping), and physically the
+receiving store decides placement. So the request captures the target APMC; the receiving
+user selects the location during the receive action.
+
 ## D9 — Roles list
 Spec §7 names a "Department Head" but §5.11 references `DEPT_ADMIN`/`APMC_ADMIN` role
 codes. Canonical codes implemented: SUPER_ADMIN, STATE_OFFICER, DIVISION_OFFICER,

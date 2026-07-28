@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { StatusPill, ConditionPill } from "@/components/assets/status-pill";
 import { Link } from "@/i18n/routing";
-import { Pencil, QrCode } from "lucide-react";
+import { Pencil, QrCode, UserCheck, ArrowLeftRight } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -131,6 +131,25 @@ export default async function AssetDetailPage({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qr} alt={`QR ${asset.assetCode}`} className="h-20 w-20 rounded border" />
           <div className="flex flex-col gap-1.5">
+            {user.permissions.includes("assignment.create") &&
+              !activeAssignment &&
+              ["IN_STORE", "IDLE", "IN_USE"].includes(asset.status) && (
+                <Button asChild size="sm" className="bg-accent hover:bg-accent/90">
+                  <Link href={`/assignments/new?assetId=${asset.id}` as any}>
+                    <UserCheck className="mr-1.5 h-3.5 w-3.5" />
+                    {t("assets.detail.actions.assign")}
+                  </Link>
+                </Button>
+              )}
+            {user.permissions.includes("transfer.create") &&
+              !["IN_TRANSIT", "DISPOSED", "WRITTEN_OFF", "LOST"].includes(asset.status) && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={`/transfers/new?assetId=${asset.id}` as any}>
+                    <ArrowLeftRight className="mr-1.5 h-3.5 w-3.5" />
+                    {t("assets.detail.actions.transfer")}
+                  </Link>
+                </Button>
+              )}
             {user.permissions.includes("asset.update") && (
               <Button asChild size="sm" variant="outline">
                 <Link href={`/assets/${asset.id}/edit` as any}>

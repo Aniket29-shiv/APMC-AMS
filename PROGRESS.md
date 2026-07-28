@@ -42,6 +42,28 @@ Status after each phase. Legend: ✅ works against real MySQL data · 🟡 stubb
 - ✅ Needs-attention panel (overdue PM, calibration, warranty 45d, in-store, pending disposals, audit not-found) with deep links
 - ✅ Recent activity feed from AuditLog
 
+## Phase 3 — Movement ✅ (verified end-to-end against live data)
+- ✅ **Issue Entry**: async asset lookup (F2-style combobox), issue to employee/department/location,
+  condition, expected return, acknowledgement note; memo number auto-generated (collision-safe past
+  seeded documents); asset → ASSIGNED with status history + audit
+- ✅ **Return Entry**: condition capture; POOR/UNSERVICEABLE auto-raises a breakdown work order
+  (warranty/AMC-aware — flags chargeable-to-vendor) and parks the asset UNDER_MAINTENANCE; verified live
+- ✅ **Printable bilingual Issue/Return Memo** — official layout with MSAMB letterhead, ref no,
+  bilingual field labels, three signature blocks; same document flips to Return Memo after return
+- ✅ **Transfers**: request → approve/reject → dispatch → receive with a pure state machine
+  (unit-tested); side-of-transfer scoping (approver/dispatcher = sending org, receiver = receiving org);
+  asset IN_TRANSIT while moving; on receipt the asset changes owner APMC, location, condition
+- ✅ **Gate Pass**: generated at dispatch, 7-day validity, printable bilingual document with QR;
+  **public QR verification page** (/gp/…) shows VALID/NOT VALID without login
+- ✅ **Discrepancy flow**: receiving in a different condition than dispatched demands a discrepancy
+  note (enforced server-side, verified live)
+- ✅ **Custodian self-service** (“Assets in my custody”) and **Handover Clearance** (pick employee →
+  held assets list → forced returns → clearance banner)
+- ✅ Registers wired: assignment rows carry Memo/Return actions, transfer numbers open the detail
+  page with the action workflow; asset detail page now has real Assign/Transfer buttons
+- 🟡 OTP/signature acknowledgement capture is a text field for now (SMS provider stub is Phase 7 —
+  see DECISIONS D10)
+
 ## Registers (read-only ledger views over live data) ✅
 - ✅ Issue/Return register (All/Active tabs, overdue pills), Movement/Transfer register,
   Work Orders (+ summary strip: open WOs, overdue PM, overdue calibration; `?filter=overdue|calibration`
@@ -73,7 +95,6 @@ Status after each phase. Legend: ✅ works against real MySQL data · 🟡 stubb
 - `npm run build` clean (59 pages) · 14/14 unit tests green
 
 ## Not started ⬜
-- Phase 3 Movement mutations (issue/return flows, transfer approval, gate pass print, memos)
 - Phase 4 Maintenance mutations (WO lifecycle, breakdown report, checklists, SLA timers)
 - Phase 5 Audit mobile scan + offline queue; disposal approval workflow UI; attachments upload
 - Phase 6 remainder: 9 reports, FAR export, Procurement Guard interactive check, depreciation job, audit pack export

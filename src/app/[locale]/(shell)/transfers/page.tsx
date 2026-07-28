@@ -66,7 +66,17 @@ export default async function TransfersPage({
 
   return (
     <div className="space-y-3 py-4">
-      <h1 className="text-lg font-semibold">{t("registers.transfers.title")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{t("registers.transfers.title")}</h1>
+        {user.permissions.includes("transfer.create") && (
+          <Link
+            href={"/transfers/new" as any}
+            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+          >
+            {t("menu.tiles.transferRequest")}
+          </Link>
+        )}
+      </div>
 
       <div className="overflow-x-auto rounded-md border bg-card">
         {rows.length === 0 ? (
@@ -87,7 +97,14 @@ export default async function TransfersPage({
             <tbody>
               {rows.map((tr) => (
                 <tr key={tr.id} className="border-b last:border-0">
-                  <td className={`${td} font-mono text-xs`}>{tr.transferNo}</td>
+                  <td className={`${td} font-mono text-xs`}>
+                    <Link
+                      href={`/transfers/${tr.id}` as any}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {tr.transferNo}
+                    </Link>
+                  </td>
                   <td className={td}>
                     <Link
                       href={`/assets/${tr.asset.id}` as any}

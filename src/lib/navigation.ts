@@ -9,7 +9,7 @@ import {
   CheckCircle2, CalendarX, FileSearch, Banknote, PiggyBank, Star, Target,
   ScanLine, FolderTree, MapPin, Building2, Users, Store, UserCog, Hash,
   CalendarDays, Lock, LockKeyhole, ArrowRightCircle, ShieldAlert, ScrollText,
-  Bell, FileX,
+  Bell, FileX, Package,
 } from "lucide-react";
 
 export type MenuTab =
@@ -35,7 +35,9 @@ export const TILES: Tile[] = [
   { id: "assetImport", href: "/assets/import", icon: FileSpreadsheet, tab: "transactions", permission: "asset.import" },
   { id: "qrLabels", href: "/assets/labels", icon: QrCode, tab: "transactions", permission: "asset.view" },
   { id: "issueAsset", href: "/assignments/new", icon: UserCheck, tab: "transactions", permission: "assignment.create" },
-  { id: "returnAsset", href: "/assignments?mode=return", icon: Undo2, tab: "transactions", permission: "assignment.return" },
+  { id: "returnAsset", href: "/assignments?active=1", icon: Undo2, tab: "transactions", permission: "assignment.return" },
+  { id: "myAssets", href: "/my-assets", icon: Package, tab: "transactions" },
+  { id: "handover", href: "/assignments/handover", icon: UserCog, tab: "transactions", permission: "assignment.return" },
   { id: "transferRequest", href: "/transfers/new", icon: ArrowLeftRight, tab: "transactions", permission: "transfer.create" },
   { id: "gatePass", href: "/transfers?tab=gatepass", icon: Ticket, tab: "transactions", permission: "transfer.view" },
   { id: "workOrders", href: "/maintenance", icon: Wrench, tab: "transactions", permission: "maintenance.view" },
@@ -94,6 +96,7 @@ export const SIDEBAR_NAV: { group: string; items: NavItem[] }[] = [
       { id: "menu", href: "/menu", icon: LayoutGrid, permission: "menu.view" },
       { id: "dashboard", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.view" },
       { id: "approvals", href: "/approvals", icon: Inbox },
+      { id: "myAssets", href: "/my-assets", icon: Package },
     ],
   },
   {

@@ -55,9 +55,22 @@ export default async function AssignmentsPage({
       isActive ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"
     }`;
 
+  const canReturn = user.permissions.includes("assignment.return");
+  const canIssue = user.permissions.includes("assignment.create");
+
   return (
     <div className="space-y-3 py-4">
-      <h1 className="text-lg font-semibold">{t("registers.assignments.title")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">{t("registers.assignments.title")}</h1>
+        {canIssue && (
+          <Link
+            href={"/assignments/new" as any}
+            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent/90"
+          >
+            {t("menu.tiles.issueAsset")}
+          </Link>
+        )}
+      </div>
 
       <div className="flex items-center gap-2">
         <Link href={"/assignments" as any} className={chip(!activeOnly)}>
@@ -82,6 +95,9 @@ export default async function AssignmentsPage({
                 <th className={th}>{t("registers.assignments.columns.due")}</th>
                 <th className={th}>{t("registers.assignments.columns.returned")}</th>
                 <th className={th}>{t("registers.assignments.columns.condition")}</th>
+                <th className={th}>
+                  <span className="sr-only">{t("common.actions")}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -120,6 +136,24 @@ export default async function AssignmentsPage({
                     <td className={td}>
                       {t(`enums.condition.${a.issueCondition}`)}
                       {a.returnCondition ? ` → ${t(`enums.condition.${a.returnCondition}`)}` : ""}
+                    </td>
+                    <td className={`${td} whitespace-nowrap text-right`}>
+                      {a.memoNo && (
+                        <Link
+                          href={`/assignments/${a.id}/memo` as any}
+                          className="mr-3 text-xs font-medium text-primary hover:underline"
+                        >
+                          {t("movement.memoAction")}
+                        </Link>
+                      )}
+                      {canReturn && !a.returnedAt && (
+                        <Link
+                          href={`/assignments/${a.id}/return` as any}
+                          className="text-xs font-medium text-accent hover:underline"
+                        >
+                          {t("movement.returnAction")}
+                        </Link>
+                      )}
                     </td>
                   </tr>
                 );
